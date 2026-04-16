@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Тарифы и услуги | Аст-системс</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="icon" type="image/png" href="../images/logo.png">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* Современный редизайн страницы тарифов — сохранение всей информации и стиля */
+        .tariffs-hero {
+            text-align: center;
+            padding: 48px 0 24px 0;
+            border-bottom: 1px solid #eef2f6;
+            margin-bottom: 48px;
+        }
+        .tariffs-hero h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            color: #000000;
+            margin-bottom: 16px;
+            letter-spacing: -0.02em;
+            background: linear-gradient(135deg, #1a1a2e 0%, #2d3e50 100%);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+        .tariffs-hero p {
+            font-size: 1.15rem;
+            color: #475569;
+            max-width: 640px;
+            margin: 0 auto;
+        }
+
+        /* Карточки тарифов — стеклянные, с градиентами */
+        .tariffs-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
+            margin: 48px 0;
+        }
+        .tariff-card {
+            background: #ffffff;
+            border-radius: 32px;
+            border: 1px solid #eef2f6;
+            transition: all 0.35s cubic-bezier(0.2, 0, 0, 1);
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+        }
+        .tariff-card:hover {
+            border-color: #83d03c;
+            box-shadow: 0 24px 40px -16px rgba(0, 0, 0, 0.12);
+            transform: translateY(-6px);
+        }
+        .tariff-card__main {
+            padding: 32px 36px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 24px;
+            background: linear-gradient(135deg, #ffffff 0%, #fcfdff 100%);
+            border-bottom: 1px solid #f0f4f9;
+        }
+        .tariff-card__title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 6px;
+            letter-spacing: -0.01em;
+        }
+        .tariff-card__speed-tag {
+            font-size: 0.85rem;
+            color: #5a6e7c;
+            background: #f1f5f9;
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 40px;
+        }
+        .tariff-card__price-value {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: #83d03c;
+            line-height: 1.2;
+        }
+        .tariff-card__price-period {
+            font-size: 0.75rem;
+            color: #94a3b8;
+        }
+        .tariff-card__details {
+            padding: 28px 36px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            background: #ffffff;
+        }
+        .speed-block {
+            flex: 2;
+            display: flex;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+        .speed-item {
+            background: #f8fafc;
+            border-radius: 24px;
+            padding: 16px 24px;
+            min-width: 160px;
+            transition: all 0.2s;
+            border: 1px solid #eef2f6;
+        }
+        .speed-item:hover {
+            border-color: #83d03c30;
+            background: #fefefe;
+        }
+        .speed-item__label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            font-weight: 600;
+            color: #5b6e8c;
+            margin-bottom: 8px;
+        }
+        .speed-item__value {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #1da5fd;
+        }
+        .speed-item__value small {
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+        .speed-item__time {
+            font-size: 0.7rem;
+            color: #94a3b8;
+            margin-top: 8px;
+        }
+        .feature-list {
+            flex: 1;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-content: flex-start;
+        }
+        .feature-badge {
+            background: #eff6ff;
+            padding: 8px 18px;
+            border-radius: 40px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #1e40af;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .feature-badge i {
+            font-size: 0.75rem;
+            color: #83d03c;
+        }
+        .tariff-note {
+            margin: 0 36px 28px 36px;
+            background: #fef9e6;
+            border-radius: 20px;
+            padding: 12px 20px;
+            font-size: 0.8rem;
+            color: #b45309;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            backdrop-filter: blur(2px);
+        }
+        .global-note {
+            background: #eef2ff;
+            border-radius: 24px;
+            padding: 18px 28px;
+            margin-bottom: 48px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            font-size: 0.85rem;
+            color: #1e3a8a;
+            border: 1px solid #cbd5e1;
+        }
+
+        /* Секция услуг и бонусов — карточки */
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #0f172a;
+            margin: 56px 0 28px 0;
+            letter-spacing: -0.01em;
+            border-left: 5px solid #83d03c;
+            padding-left: 20px;
+        }
+        .services-mini-grid, .bonus-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 28px;
+            margin: 32px 0 24px;
+        }
+        .service-mini-card, .bonus-card {
+            background: #ffffff;
+            border-radius: 28px;
+            padding: 28px 24px;
+            text-align: center;
+            border: 1px solid #eef2f6;
+            transition: all 0.25s;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+        }
+        .service-mini-card:hover, .bonus-card:hover {
+            border-color: #83d03c;
+            transform: translateY(-5px);
+            box-shadow: 0 20px 30px -12px rgba(0, 0, 0, 0.1);
+        }
+        .service-icon-wrap {
+            width: 64px;
+            height: 64px;
+            background: #f0f9ff;
+            border-radius: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+        }
+        .service-icon-wrap i {
+            font-size: 1.8rem;
+            color: #83d03c;
+        }
+        .service-price-free {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: #83d03c;
+        }
+        .bonus-icon-lg {
+            width: 70px;
+            height: 70px;
+            background: #f1f5f9;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 18px;
+        }
+        .bonus-icon-lg i {
+            font-size: 1.8rem;
+            color: #1da5fd;
+        }
+        .bonus-badge {
+            background: #83d03c;
+            color: #000;
+            font-size: 0.7rem;
+            font-weight: 800;
+            padding: 4px 14px;
+            border-radius: 40px;
+            display: inline-block;
+            margin-bottom: 12px;
+        }
+
+        /* Таблицы сервисных услуг — современный дизайн */
+        .table-wrapper {
+            background: #ffffff;
+            border-radius: 28px;
+            border: 1px solid #eef2f6;
+            overflow: hidden;
+            margin: 24px 0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+        }
+        .service-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .service-table th {
+            background: #fafcff;
+            padding: 16px 24px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: #334155;
+            border-bottom: 1px solid #eef2f6;
+        }
+        .service-table td {
+            padding: 14px 24px;
+            border-bottom: 1px solid #f5f7fa;
+            color: #1e293b;
+            font-size: 0.9rem;
+        }
+        .price-cell {
+            font-weight: 700;
+            color: #1da5fd;
+        }
+        .subnote {
+            font-size: 0.75rem;
+            color: #6c7a91;
+            margin-top: 12px;
+            padding-left: 12px;
+        }
+
+        /* Архив — аккордеон */
+        .archive-block {
+            background: #ffffff;
+            border-radius: 32px;
+            padding: 32px;
+            margin-top: 56px;
+            border: 1px solid #eef2f6;
+            transition: all 0.2s;
+        }
+        .archive-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        .archive-header h3 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #0f172a;
+        }
+        .archive-btn {
+            background: #1e293b;
+            color: white;
+            border: none;
+            padding: 12px 32px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            transition: 0.2s;
+        }
+        .archive-btn:hover {
+            background: #83d03c;
+            color: #000;
+            transform: translateY(-2px);
+        }
+        .archive-content {
+            display: none;
+            margin-top: 28px;
+        }
+        .archive-content.show {
+            display: block;
+            animation: fadeSlide 0.3s ease;
+        }
+        @keyframes fadeSlide {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Приостановка */
+        .pause-block {
+            background: #f8fafc;
+            border-radius: 28px;
+            padding: 28px 32px;
+            margin: 40px 0;
+            border: 1px solid #eef2f6;
+        }
+        .pause-block h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #1da5fd;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .pause-list {
+            list-style: none;
+            padding: 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        .pause-list li {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.85rem;
+            color: #2c3e50;
+            background: white;
+            padding: 8px 18px;
+            border-radius: 40px;
+            border: 1px solid #e2e8f0;
+        }
+        .pause-list li i {
+            color: #83d03c;
+        }
+
+        @media (max-width: 740px) {
+            .tariff-card__main { flex-direction: column; text-align: center; padding: 24px; }
+            .tariff-card__details { flex-direction: column; padding: 24px; }
+            .speed-block { flex-direction: column; }
+            .tariffs-hero h1 { font-size: 2.2rem; }
+            .section-title { font-size: 1.6rem; }
+        }
+    </style>
+</head>
+<body>
+
+<header class="header">
+    <div class="container header-inner">
+        <div class="logo-area">
+            <a href="../index.html">
+                <img src="../images/logo.png" alt="Логотип" class="logo-img">
+            </a>
+        </div>
+        <nav class="nav-links">
+            <div class="dropdown">
+                <a href="#" class="nav-link dropdown-toggle">домашним пользователям</a>
+                <div class="dropdown-menu">
+                    <a href="rates.html">Тарифы и услуги</a>
+                    <a href="televidenie.html">Телевидение</a>
+                    <a href="advantages.html">Преимущества</a>
+                    <a href="internet-private-sector.html">Частный сектор</a>
+                    <a href="videonablyudenie-i-domofony.html">Домофоны и видеонаблюдение</a>
+                </div>
+            </div>
+            <div class="dropdown">
+                <a href="#" class="nav-link dropdown-toggle">корпоративным пользователям</a>
+                <div class="dropdown-menu">
+                    <a href="../internet.html">Интернет</a>
+                    <a href="../telephony.html">Телефония</a>
+                    <a href="../video.html">Видеонаблюдение</a>
+                    <a href="../wifi.html">Wi-Fi Hotspot</a>
+                </div>
+            </div>
+            <a href="../contacts.html" class="nav-link">контактная информация</a>
+        </nav>
+        <div class="header-actions" id="headerActions">
+            <a href="../login.html" class="action-link">войти</a>
+            <a href="../support.html" class="action-link support">техподдержка</a>
+        </div>
+    </div>
+</header>
+
+<main>
+    <div class="container">
+        <div class="tariffs-hero">
+            <h1>Тарифы и услуги</h1>
+            <p>Выбирайте идеальный вариант для дома: высокие скорости, гибкие условия и выгодные предложения</p>
+        </div>
+        
+        <!-- ТАРИФЫ (вся информация сохранена) -->
+        <div class="tariffs-grid">
+            <!-- Тариф 1 -->
+            <div class="tariff-card">
+                <div class="tariff-card__main">
+                    <div>
+                        <div class="tariff-card__title">ФЛ-2025: 900 руб</div>
+                        <div class="tariff-card__speed-tag">100/200 Мбит/с</div>
+                    </div>
+                    <div class="tariff-card__price">
+                        <div class="tariff-card__price-value">900 ₽</div>
+                        <div class="tariff-card__price-period">в месяц (в т.ч. НДС 5%)</div>
+                    </div>
+                </div>
+                <div class="tariff-card__details">
+                    <div class="speed-block">
+                        <div class="speed-item">
+                            <div class="speed-item__label">ДНЕВНАЯ СКОРОСТЬ</div>
+                            <div class="speed-item__value">до 100 <small>Мбит/с</small></div>
+                            <div class="speed-item__time">12:00 — 00:00</div>
+                        </div>
+                        <div class="speed-item">
+                            <div class="speed-item__label">НОЧНАЯ СКОРОСТЬ</div>
+                            <div class="speed-item__value">до 200 <small>Мбит/с</small></div>
+                            <div class="speed-item__time">00:00 — 12:00</div>
+                        </div>
+                    </div>
+                    <div class="feature-list">
+                        <span class="feature-badge"><i class="fas fa-infinity"></i> Безлимит</span>
+                        <span class="feature-badge"><i class="fas fa-shield-alt"></i> MAC-авторизация</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Тариф 2 -->
+            <div class="tariff-card">
+                <div class="tariff-card__main">
+                    <div>
+                        <div class="tariff-card__title">ФЛ-2025: 990 руб</div>
+                        <div class="tariff-card__speed-tag">250/600 Мбит/с *</div>
+                    </div>
+                    <div class="tariff-card__price">
+                        <div class="tariff-card__price-value">990 ₽</div>
+                        <div class="tariff-card__price-period">в месяц (в т.ч. НДС 5%)</div>
+                    </div>
+                </div>
+                <div class="tariff-card__details">
+                    <div class="speed-block">
+                        <div class="speed-item">
+                            <div class="speed-item__label">ДНЕВНАЯ СКОРОСТЬ</div>
+                            <div class="speed-item__value">до 250 <small>Мбит/с</small></div>
+                            <div class="speed-item__time">12:00 — 00:00</div>
+                        </div>
+                        <div class="speed-item">
+                            <div class="speed-item__label">НОЧНАЯ СКОРОСТЬ</div>
+                            <div class="speed-item__value">до 600 <small>Мбит/с</small></div>
+                            <div class="speed-item__time">00:00 — 12:00</div>
+                        </div>
+                    </div>
+                    <div class="feature-list">
+                        <span class="feature-badge"><i class="fas fa-tachometer-alt"></i> GEPON</span>
+                        <span class="feature-badge"><i class="fas fa-rocket"></i> Ultra-скорость</span>
+                    </div>
+                </div>
+                <div class="tariff-note">* Тариф доступен для абонентов, подключенных по технологии Gepon</div>
+            </div>
+            
+            <!-- Тариф 3 -->
+            <div class="tariff-card">
+                <div class="tariff-card__main">
+                    <div>
+                        <div class="tariff-card__title">ФЛ-2025: 1300 руб</div>
+                        <div class="tariff-card__speed-tag">500 Мбит/с *</div>
+                    </div>
+                    <div class="tariff-card__price">
+                        <div class="tariff-card__price-value">1 300 ₽</div>
+                        <div class="tariff-card__price-period">в месяц (в т.ч. НДС 5%)</div>
+                    </div>
+                </div>
+                <div class="tariff-card__details">
+                    <div class="speed-block">
+                        <div class="speed-item">
+                            <div class="speed-item__label">КРУГЛОСУТОЧНО</div>
+                            <div class="speed-item__value">до 500 <small>Мбит/с</small></div>
+                            <div class="speed-item__time">24/7</div>
+                        </div>
+                    </div>
+                    <div class="feature-list">
+                        <span class="feature-badge"><i class="fas fa-crown"></i> Премиум</span>
+                        <span class="feature-badge"><i class="fas fa-gem"></i> Максимум</span>
+                    </div>
+                </div>
+                <div class="tariff-note">* Тариф доступен для абонентов, подключенных по технологии Gepon</div>
+            </div>
+        </div>
+        
+        <div class="global-note">
+            <i class="fas fa-wifi fa-lg"></i>
+            <span>Для получения скорости выше 100 Мбит/с необходим роутер с WAN-портом 1 Гбит/с. Подключение по технологии NAT, авторизация по MAC-адресу.</span>
+        </div>
+        
+        <p style="color: #2c3e50; line-height: 1.5; margin-bottom: 16px;">В стоимость тарифа входит абонентская плата за предоставление доступа к Сети Интернет и стоимость обслуживания линии связи от ввода кабеля в помещение абонента до оборудования Оператора, включающая аренду порта на оборудовании Оператора.</p>
+        <p style="color: #2c3e50; line-height: 1.5; margin-bottom: 32px;">Для перехода на данные тарифные планы с устаревших необходимо подать заявление в офисе компании или оставить заявку в личном кабинете. Переход осуществляется бесплатно.</p>
+        
+        <!-- Временная приостановка -->
+        <div class="pause-block">
+            <h3><i class="fas fa-pause-circle"></i> Временная приостановка услуги доступа к сети интернет</h3>
+            <ul class="pause-list">
+                <li><i class="fas fa-check-circle"></i> Срок пользования: от 1 до 30 суток</li>
+                <li><i class="fas fa-check-circle"></i> Не чаще 1 раза в 3 месяца</li>
+                <li><i class="fas fa-check-circle"></i> По заявлению в офисе: <a href="../contacts.html" style="color:#1da5fd;">ул.Победы 53, офис 805</a></li>
+            </ul>
+        </div>
+        
+        <!-- Услуги и бонусы (сохранены полностью) -->
+        <h2 class="section-title">Услуги</h2>
+        <div class="services-mini-grid">
+            <div class="service-mini-card">
+                <div class="service-icon-wrap"><i class="fas fa-hand-holding-usd"></i></div>
+                <h4>Доверительный платеж</h4>
+                <div class="service-price-free">бесплатно</div>
+            </div>
+            <div class="service-mini-card">
+                <div class="service-icon-wrap"><i class="fas fa-gift"></i></div>
+                <h4>Подарок Другу</h4>
+                <div class="service-price-free">бесплатно</div>
+            </div>
+        </div>
+        
+        <h2 class="section-title">Бонусы</h2>
+        <div class="bonus-grid">
+            <div class="bonus-card">
+                <div class="bonus-icon-lg"><i class="fas fa-flask"></i></div>
+                <div class="bonus-badge">бесплатно</div>
+                <h4>Тестовый бонус</h4>
+                <p style="color:#5a6e7c;">Первые 2 тестовых дня бесплатно</p>
+            </div>
+            <div class="bonus-card">
+                <div class="bonus-icon-lg"><i class="fas fa-truck-moving"></i></div>
+                <div class="bonus-badge">бесплатно</div>
+                <h4>Бонус при переезде</h4>
+                <p style="color:#5a6e7c;">При переезде по новому адресу — 15 дней бесплатно</p>
+            </div>
+        </div>
+        
+        <!-- Сервисные услуги и материалы (полные данные) -->
+        <h2 class="section-title">Сервисные услуги и материалы</h2>
+        
+        <h3 style="font-size: 1.25rem; font-weight: 600; margin: 28px 0 12px 0; color: #1da5fd;">Вызов специалиста и диагностика</h3>
+        <div class="table-wrapper">
+            <table class="service-table">
+                <thead><tr><th>Услуга</th><th>Цена, руб.</th></tr></thead>
+                <tbody>
+                    <tr><td>Вызов специалиста для физических лиц (без материала)</td><td class="price-cell">300</td></tr>
+                    <tr><td>Вызов специалиста для юридических лиц (без материала)</td><td class="price-cell">450</td></tr>
+                    <tr><td>Приостановление действия договора</td><td class="price-cell">200 в месяц</td></tr>
+                    <tr><td>Настройка Smart-TV при подключении интернета (1 телевизор)</td><td class="price-cell">бесплатно</td></tr>
+                    <tr><td>Настройка Smart-TV с имеющейся учётной записью Google</td><td class="price-cell">300</td></tr>
+                    <tr><td>Настройка Smart-TV с заведением учётной записи Google</td><td class="price-cell">450</td></tr>
+                    <tr><td>Ложный вызов специалиста</td><td class="price-cell">300</td></tr>
+                    <tr><td>Установка и настройка Wi-Fi роутера</td><td class="price-cell">450</td></tr>
+                    <tr><td>Розетка FTB</td><td class="price-cell">100</td></tr>
+                    <tr><td>Патчкорд SC-SC</td><td class="price-cell">150</td></tr>
+                    <tr><td>Сварка оптоволокна</td><td class="price-cell">300</td></tr>
+                    <tr><td>Работа по организации рабочего места ЛВС (без материала)</td><td class="price-cell">1500</td></tr>
+                    <tr><td>Дополнительные работы</td><td class="price-cell">договорная</td></tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <h3 style="font-size: 1.25rem; font-weight: 600; margin: 28px 0 12px 0; color: #1da5fd;">Стоимость кабеля</h3>
+        <div class="table-wrapper">
+            <table class="service-table">
+                <thead><tr><th>Кабель</th><th>Цена, руб./м</th></tr></thead>
+                <tbody>
+                    <tr><td>Кабель UTP внешний</td><td class="price-cell">60</td></tr>
+                    <tr><td>Кабель одноволоконный оптический</td><td class="price-cell">20</td></tr>
+                    <tr><td>Кабель UTP внутренний 4х2</td><td class="price-cell">40</td></tr>
+                    <tr><td>Работы по укладке кабеля по квартире (скобами)</td><td class="price-cell">20</td></tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <h3 style="font-size: 1.25rem; font-weight: 600; margin: 28px 0 12px 0; color: #1da5fd;">Стоимость оборудования</h3>
+        <div class="table-wrapper">
+            <table class="service-table">
+                <thead><tr><th>Оборудование</th><th>Цена, руб.</th></tr></thead>
+                <tbody>
+                    <tr><td>Wi-Fi роутер*</td><td class="price-cell">4200</td></tr>
+                    <tr><td>ТВ-приставка*</td><td class="price-cell">4000</td></tr>
+                    <tr><td>Пульт от ТВ-приставки</td><td class="price-cell">400</td></tr>
+                    <tr><td>Абонентский терминал GEPON (ONU)*</td><td class="price-cell">1500</td></tr>
+                    <tr><td>Медиаконвертор (с блоком питания)*</td><td class="price-cell">1200</td></tr>
+                    <tr><td>Блок питания от медиаконвертора/ONU</td><td class="price-cell">600</td></tr>
+                    <tr><td>Камера для видеонаблюдения*</td><td class="price-cell">от 4500</td></tr>
+                    <tr><td>Куплер</td><td class="price-cell">50</td></tr>
+                    <tr><td>PoE инжектор</td><td class="price-cell">1000</td></tr>
+                    <tr><td>Неуправляемый коммутатор 5/8 портов*</td><td class="price-cell">1000/1500</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="subnote">* Гарантия на оборудование — 12 месяцев.</div>
+        
+        <!-- Архив тарифов -->
+        <div class="archive-block">
+            <div class="archive-header">
+                <h3><i class="fas fa-archive"></i> Архив тарифов</h3>
+                <button class="archive-btn" onclick="toggleArchive()">
+                    <i class="fas fa-chevron-down" id="archiveIcon"></i> Показать архив
+                </button>
+            </div>
+            <div id="archive" class="archive-content">
+                <div class="table-wrapper">
+                    <table class="service-table">
+                        <thead><tr><th>Тарифный план</th><th>Цена, руб./мес.</th><th>Скорость (10:00-22:00)</th><th>Скорость (22:00-10:00)</th></tr></thead>
+                        <tbody>
+                            <tr><td>ФЛ-2025: 660 руб 60/100 Мбит/с</td><td class="price-cell">660</td><td>до 60</td><td>до 100</td></tr>
+                            <tr><td>ФЛ-2025: 800 руб 100/200 Мбит/с</td><td class="price-cell">800</td><td>до 100</td><td>до 200</td></tr>
+                            <tr><td>Базовый</td><td class="price-cell">600</td><td>до 60</td><td>до 100</td></tr>
+                            <tr><td>Оптимальный</td><td class="price-cell">690</td><td>до 100</td><td>до 200</td></tr>
+                            <tr><td>Максимальный</td><td class="price-cell">950</td><td>до 250</td><td>до 600</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer class="footer">
+    <div class="container footer-inner">
+        <div class="footer-left">
+            <a href="../index.html"><img src="../images/logo.png" alt="Логотип" class="footer-logo"></a>
+            <div class="footer-links-row">
+                <div class="footer-links-column">
+                    <h4>Домашним</h4>
+                    <a href="rates.html">Тарифы и услуги</a>
+                    <a href="televidenie.html">Телевидение</a>
+                    <a href="advantages.html">Преимущества</a>
+                    <a href="internet-private-sector.html">Частный сектор</a>
+                    <a href="videonablyudenie-i-domofony.html">Домофоны и видео</a>
+                </div>
+                <div class="footer-links-column">
+                    <h4>Корпоративным</h4>
+                    <a href="../internet.html">Интернет</a>
+                    <a href="../telephony.html">Телефония</a>
+                    <a href="../video.html">Видеонаблюдение</a>
+                    <a href="../wifi.html">Wi-Fi Hotspot</a>
+                    <a href="../colocation.html">Colocation</a>
+                    <a href="../rent.html">Аренда каналов</a>
+                </div>
+                <div class="footer-links-column">
+                    <h4>Информация</h4>
+                    <a href="../additional-services.html">Бонусы и акции</a>
+                    <a href="../contacts.html">Контакты</a>
+                    <a href="../support.html">Техподдержка</a>
+                    <a href="../login.html">Личный кабинет</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-right">
+            <div class="contacts-title">Контакты</div>
+            <div class="contacts-list">
+                <p><i class="fas fa-map-marker-alt"></i> г. Астрахань, ул. Победы 53, офис 805, 8 этаж</p>
+                <p><i class="fas fa-map-marker-alt"></i> Юридический адрес: 414040, г. Астрахань, ул. Победы, строение 53, офис 165-168А</p>
+                <p><i class="fas fa-headset"></i> Телефон поддержки: +7(8512)238-238, доб. 1</p>
+                <p><i class="fas fa-envelope"></i> support@astsystems.ru</p>
+                <p><i class="fas fa-phone"></i> Телефон абонентского отдела: +7(8512)238-238, доб. 2</p>
+                <p><i class="fas fa-envelope-open-text"></i> post@astsystems.ru</p>
+                <p><i class="fas fa-mobile-alt"></i> +7(8512)238-050</p>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <div class="container"><span>© 2026 Аст-системс. Все права защищены.</span></div>
+    </div>
+</footer>
+
+<script src="../js/script.js"></script>
+<script>
+    function toggleArchive() {
+        const archive = document.getElementById('archive');
+        const icon = document.getElementById('archiveIcon');
+        archive.classList.toggle('show');
+        const btn = document.querySelector('.archive-btn');
+        if(archive.classList.contains('show')) {
+            btn.innerHTML = '<i class="fas fa-chevron-up"></i> Скрыть архив';
+        } else {
+            btn.innerHTML = '<i class="fas fa-chevron-down"></i> Показать архив';
+        }
+function updateHeaderAuth() {
+    const currentUser = JSON.parse(sessionStorage.getItem('currentUser') || 'null');
+    const headerActions = document.getElementById('headerActions');
+    if (!headerActions) return;
+    
+    if (currentUser) {
+        if (currentUser.role === 'admin') {
+            headerActions.innerHTML = `<a href="admin/index.html" class="action-link"><i class="fas fa-shield-alt"></i> Админ-панель</a><a href="#" class="action-link support" id="logoutBtn">выйти</a>`;
+        } else {
+            headerActions.innerHTML = `<a href="../dashboard.html" class="action-link"><i class="fas fa-user"></i> ${currentUser.fullname}</a><a href="#" class="action-link support" id="logoutBtn">выйти</a>`;
+        }
+        const logoutBtn = document.getElementById('logoutBtn');
+        if (logoutBtn) {
+            logoutBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                sessionStorage.removeItem('currentUser');
+                window.location.href = '../index.html';
+            });
+        }
+    } else {
+        headerActions.innerHTML = `<a href="../login.html" class="action-link">войти</a><a href="../support.html" class="action-link support">техподдержка</a>`;
+    }
+}
+updateHeaderAuth();
+    }
+</script>
+</body>
+</html>

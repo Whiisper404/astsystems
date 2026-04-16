@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Интернет в частный сектор | Аст-системс</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="icon" type="image/png" href="../images/logo.png">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        .info-card {
+            background: #f8fafd;
+            border-radius: 24px;
+            padding: 32px;
+            margin: 30px 0;
+            border: 1px solid #eef2f6;
+            transition: all 0.2s ease;
+        }
+        .info-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 20px rgba(0, 0, 0, 0.08);
+            border-color: #83d03c50;
+        }
+        .info-card h2 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: #1da5fd;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .info-card h2 i { color: #83d03c; font-size: 1.8rem; }
+        .info-card p { color: #2d3e50; line-height: 1.6; margin-bottom: 16px; }
+        .contact-phone {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #83d03c;
+            text-decoration: none;
+        }
+        .contact-phone:hover { color: #6cb82a; }
+        .additional-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-top: 20px;
+        }
+        .additional-links a {
+            background: white;
+            padding: 10px 20px;
+            border-radius: 40px;
+            text-decoration: none;
+            color: #1da5fd;
+            font-weight: 500;
+            transition: all 0.2s;
+            border: 1px solid #e2e8f0;
+        }
+        .additional-links a:hover {
+            background: #1da5fd;
+            color: white;
+            border-color: #1da5fd;
+        }
+        .feature-list {
+            list-style: none;
+            padding: 0;
+        }
+        .feature-list li {
+            margin-bottom: 12px;
+            padding-left: 28px;
+            position: relative;
+        }
+        .feature-list li:before {
+            content: "\f00c";
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+            color: #83d03c;
+            position: absolute;
+            left: 0;
+            top: 2px;
+        }
+        @media (max-width: 768px) {
+            .info-card h2 { font-size: 1.4rem; }
+            .contact-phone { font-size: 1.3rem; }
+        }
+    </style>
+</head>
+<body>
+
+<header class="header">
+    <div class="container header-inner">
+        <div class="logo-area">
+            <a href="../index.html">
+                <img src="../images/logo.png" alt="Логотип" class="logo-img">
+            </a>
+        </div>
+        <nav class="nav-links">
+            <div class="dropdown">
+          <a href="#" class="nav-link dropdown-toggle">домашним пользователям</a>
+            <div class="dropdown-menu">
+                <a href="rates.html   ">Тарифы и услуги</a>
+                <a href="televidenie.html">Телевидение</a>
+                <a href="advantages.html">Преимущества</a>
+                <a href="internet-private-sector.html">Частный сектор</a>
+                <a href="videonablyudenie-i-domofony.html">Домофоны и видеонаблюдение</a>
+            </div>
+</div>
+            <div class="dropdown">
+            <a href="#" class="nav-link dropdown-toggle">корпоративным пользователям</a>
+            <div class="dropdown-menu">
+                <a href="../internet.html">Интернет</a>
+                <a href="../telephony.html">Телефония</a>
+                <a href="../video.html">Видеонаблюдение</a>
+                <a href="../wifi.html">Wi-Fi Hotspot</a>
+            </div>
+</div>
+            <a href="../contacts.html" class="nav-link">контактная информация</a>
+        </nav>
+        <div class="header-actions" id="headerActions">
+            <a href="../login.html" class="action-link">войти</a>
+            <a href="../support.html" class="action-link support">техподдержка</a>
+        </div>
+    </div>
+</header>
+
+<main>
+    <div class="container" style="padding: 40px 32px;">
+        <h1 style="font-size: 2.5rem; font-weight: 700; margin-bottom: 16px;">Интернет в частный сектор</h1>
+        <p style="font-size: 1.1rem; color: #64748b; margin-bottom: 40px;">Подключите высокоскоростной интернет в загородный дом или коттедж</p>
+
+        <div class="info-card">
+            <h2><i class="fas fa-trophy"></i> Лидер в Астраханской области</h2>
+            <p>Наша компания занимает лидирующие позиции по подключению частных жилых домов в Астраханской области. При подключении мы используем самые передовые технологии. Оптоволоконные линии связи позволяют нам предоставлять максимально надежный канал от абонента до глобальной сети Интернет.</p>
+        </div>
+
+        <div class="info-card">
+            <h2><i class="fas fa-home"></i> Особенности проведения интернета в загородный дом</h2>
+            <p>Стоимость и возможность подключения интернета в частный сектор рассматривается сотрудниками нашей компании в индивидуальном порядке перед началом работ.</p>
+            <ul class="feature-list">
+                <li>Чем меньше расстояние для прокладки оптоволокна, тем ниже итоговая стоимость подключения</li>
+                <li>Цена подключения зависит от количества единовременно подключаемых жителей</li>
+                <li>Чем больше желающих подключиться к сети, тем ниже стоимость для каждого</li>
+            </ul>
+        </div>
+
+        <div class="info-card">
+            <h2><i class="fas fa-phone-alt"></i> Подать заявку</h2>
+            <p>Для подачи заявки на рассмотрение технической возможности подключения Интернета в частном секторе вам необходимо связаться с нами по телефону:</p>
+            <p style="text-align: center; margin: 20px 0;">
+                <a href="tel:+78512238238" class="contact-phone">238-238</a>
+                <span style="font-size: 1.2rem; color: #64748b;"> добавочный 2</span>
+            </p>
+        </div>
+
+        <div class="info-card">
+            <h2><i class="fas fa-info-circle"></i> Дополнительная информация</h2>
+            <p>Узнайте больше о наших услугах:</p>
+            <div class="additional-links">
+                <a href="rates.html">Тарифы и услуги</a>
+                <a href="../additional-services.html">Бонусы и акции</a>
+                <a href="advantages.html">Преимущества компании</a>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer class="footer">
+    <div class="container footer-inner">
+        <div class="footer-left">
+            <a href="index.html">
+                <img src="../images/logo.png" alt="Логотип" class="footer-logo">
+            </a>
+            <div class="footer-links-row">
+                <div class="footer-links-column">
+                    <h4>Домашним</h4>
+                    <a href="home-user/rates.html">Тарифы и услуги</a>
+                    <a href="home-user/televidenie.html">Телевидение</a>
+                    <a href="home-user/advantages.html">Преимущества</a>
+                    <a href="home-user/internet-private-sector.html">Частный сектор</a>
+                    <a href="home-user/videonablyudenie-i-domofony.html">Домофоны и видео</a>
+                </div>
+                <div class="footer-links-column">
+                    <h4>Корпоративным</h4>
+                    <a href="../internet.html">Интернет</a>
+                    <a href="../telephony.html">Телефония</a>
+                    <a href="../video.html">Видеонаблюдение</a>
+                    <a href="../wifi.html">Wi-Fi Hotspot</a>
+                    <a href="../colocation.html">Colocation</a>
+                    <a href="../rent.html">Аренда каналов</a>
+                </div>
+                <div class="footer-links-column">
+                    <h4>Информация</h4>
+                    <a href="../additional-services.html">Бонусы и акции</a>
+                    <a href="../contacts.html">Контакты</a>
+                    <a href="../support.html">Техподдержка</a>
+                    <a href="../login.html">Личный кабинет</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-right">
+            <div class="contacts-title">Контакты</div>
+            <div class="contacts-list">
+                <p><i class="fas fa-map-marker-alt"></i> г. Астрахань, ул. Победы 53, офис 805, 8 этаж</p>
+                <p><i class="fas fa-map-marker-alt"></i> Юридический адрес: 414040, г. Астрахань, ул. Победы, строение 53, офис 165-168А</p>
+                <p><i class="fas fa-headset"></i> Телефон поддержки: +7(8512)238-238, доб. 1</p>
+                <p><i class="fas fa-envelope"></i> support@astsystems.ru</p>
+                <p><i class="fas fa-phone"></i> Телефон абонентского отдела: +7(8512)238-238, доб. 2</p>
+                <p><i class="fas fa-envelope-open-text"></i> post@astsystems.ru</p>
+                <p><i class="fas fa-mobile-alt"></i> +7(8512)238-050</p>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <div class="container"><span>© 2026 Аст-системс. Все права защищены.</span></div>
+    </div>
+</footer>
+
+<script src="../js/script.js"></script>
+<script>
+function updateHeaderAuth() {
+    const currentUser = JSON.parse(sessionStorage.getItem('currentUser') || 'null');
+    const headerActions = document.getElementById('headerActions');
+    if (!headerActions) return;
+    
+    if (currentUser) {
+        if (currentUser.role === 'admin') {
+            headerActions.innerHTML = `<a href="admin/index.html" class="action-link"><i class="fas fa-shield-alt"></i> Админ-панель</a><a href="#" class="action-link support" id="logoutBtn">выйти</a>`;
+        } else {
+            headerActions.innerHTML = `<a href="../dashboard.html" class="action-link"><i class="fas fa-user"></i> ${currentUser.fullname}</a><a href="#" class="action-link support" id="logoutBtn">выйти</a>`;
+        }
+        const logoutBtn = document.getElementById('logoutBtn');
+        if (logoutBtn) {
+            logoutBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                sessionStorage.removeItem('currentUser');
+                window.location.href = '../index.html';
+            });
+        }
+    } else {
+        headerActions.innerHTML = `<a href="../login.html" class="action-link">войти</a><a href="../support.html" class="action-link support">техподдержка</a>`;
+    }
+}
+updateHeaderAuth();
+</script>
+</body>
+</html>

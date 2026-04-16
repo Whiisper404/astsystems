@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Телевидение | Аст-системс</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="icon" type="image/png" href="../images/logo.png">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        .tv-card {
+            background: #f8fafd;
+            border-radius: 24px;
+            padding: 24px;
+            margin-bottom: 24px;
+            border: 1px solid #eef2f6;
+            transition: all 0.2s ease;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .tv-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 20px rgba(0, 0, 0, 0.08);
+            border-color: #83d03c50;
+        }
+        .tv-card-left { flex: 1; }
+        .tv-card-left h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #1da5fd;
+        }
+        .tv-card-left p { color: #2d3e50; margin-bottom: 4px; }
+        .tv-card-right { text-align: right; min-width: 150px; }
+        .price {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #83d03c;
+        }
+        .price small { font-size: 0.8rem; font-weight: 400; }
+        .btn-connect-tv {
+            background: #83d03c;
+            color: black;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 12px;
+            display: inline-block;
+            text-decoration: none;
+        }
+        .btn-connect-tv:hover { background: #6cb82a; }
+        .section-title {
+            font-size: 2rem;
+            font-weight: 600;
+            margin: 40px 0 20px 0;
+            color: #1e293b;
+            border-left: 4px solid #83d03c;
+            padding-left: 16px;
+        }
+        .tv-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 24px;
+            margin-bottom: 30px;
+        }
+        .tv-grid-card {
+            background: #f8fafd;
+            border-radius: 20px;
+            padding: 20px;
+            border: 1px solid #eef2f6;
+            transition: all 0.2s ease;
+            text-align: center;
+        }
+        .tv-grid-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.08);
+        }
+        .tv-grid-card h4 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #1da5fd;
+        }
+        .tv-grid-card .price { font-size: 1.4rem; margin: 10px 0; }
+        .tv-grid-card .channels-count {
+            font-size: 0.85rem;
+            color: #64748b;
+            margin-bottom: 12px;
+        }
+        .tv-icon-bg {
+            width: 70px;
+            height: 70px;
+            margin: 0 auto 15px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: white;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+        .tv-icon-bg i { font-size: 2rem; color: #83d03c; }
+        .feature-badge {
+            display: inline-block;
+            background: #83d03c20;
+            color: #2d6a1f;
+            font-size: 0.7rem;
+            padding: 4px 8px;
+            border-radius: 12px;
+            margin-right: 6px;
+            margin-bottom: 6px;
+        }
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: 20px;
+            margin: 20px 0;
+        }
+        .video-container video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: 20px;
+        }
+        .features-block {
+            background: #f8fafd;
+            border-radius: 24px;
+            padding: 48px 40px;
+            margin: 40px 0;
+            text-align: center;
+        }
+        .features-block h2 {
+            font-size: 2rem;
+            font-weight: 600;
+            margin-bottom: 40px;
+            color: #1e293b;
+        }
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 32px;
+            margin-top: 20px;
+        }
+        .feature-item { text-align: center; padding: 20px; }
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 20px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+        .feature-icon i { font-size: 2rem; color: #83d03c; }
+        .feature-item h3 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: #1da5fd;
+        }
+        .feature-item p { color: #2d3e50; line-height: 1.5; }
+        .btn-detail {
+            background: none;
+            border: none;
+            color: #1da5fd;
+            font-weight: 500;
+            cursor: pointer;
+            margin-top: 12px;
+            padding: 8px 16px;
+            border-radius: 30px;
+            transition: background 0.2s;
+        }
+        .btn-detail:hover { background: #e0f2fe; }
+        .howto-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 24px;
+            margin: 30px 0;
+        }
+        .howto-card {
+            background: #f8fafd;
+            border-radius: 20px;
+            padding: 24px;
+            text-align: center;
+            transition: all 0.2s ease;
+        }
+        .howto-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.08);
+        }
+        .howto-icon { font-size: 2.5rem; color: #83d03c; margin-bottom: 16px; }
+        .howto-card h3 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: #1da5fd;
+        }
+        .howto-card p {
+            color: #2d3e50;
+            font-size: 0.9rem;
+            line-height: 1.5;
+            margin-bottom: 16px;
+        }
+        .howto-link {
+            color: #1da5fd;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .howto-link:hover { text-decoration: underline; }
+        @media (max-width: 768px) {
+            .tv-card { flex-direction: column; text-align: center; }
+            .tv-card-right { text-align: center; margin-top: 16px; }
+            .features-block { padding: 24px 20px; }
+            .features-grid { gap: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+<header class="header">
+    <div class="container header-inner">
+        <div class="logo-area">
+            <a href="../index.html">
+                <img src="../images/logo.png" alt="Логотип" class="logo-img">
+            </a>
+        </div>
+        <nav class="nav-links">
+            <div class="dropdown">
+          <a href="#" class="nav-link dropdown-toggle">домашним пользователям</a>
+            <div class="dropdown-menu">
+                <a href="rates.html   ">Тарифы и услуги</a>
+                <a href="televidenie.html">Телевидение</a>
+                <a href="advantages.html">Преимущества</a>
+                <a href="internet-private-sector.html">Частный сектор</a>
+                <a href="videonablyudenie-i-domofony.html">Домофоны и видеонаблюдение</a>
+            </div>
+</div>
+            <div class="dropdown">
+            <a href="#" class="nav-link dropdown-toggle">корпоративным пользователям</a>
+            <div class="dropdown-menu">
+                <a href="../internet.html">Интернет</a>
+                <a href="../telephony.html">Телефония</a>
+                <a href="../video.html">Видеонаблюдение</a>
+                <a href="../wifi.html">Wi-Fi Hotspot</a>
+            </div>
+</div>
+            <a href="../contacts.html" class="nav-link">контактная информация</a>
+        </nav>
+        <div class="header-actions" id="headerActions">
+            <a href="../login.html" class="action-link">войти</a>
+            <a href="../support.html" class="action-link support">техподдержка</a>
+        </div>
+    </div>
+</header>
+
+<main>
+    <div class="container" style="padding: 40px 32px;">
+        <h1 style="font-size: 2.5rem; font-weight: 700; margin-bottom: 16px;">Телевидение</h1>
+        <p style="font-size: 1.1rem; color: #64748b; margin-bottom: 40px;">Более 300 каналов и 4 онлайн-кинотеатра в одном приложении!</p>
+
+        <div class="video-container">
+            <video poster="../img/poster.jpg" controls preload="none">
+                <source src="https://www.salesupster.ru/img_ott/video/video.mp4" type="video/mp4">
+            </video>
+        </div>
+
+        <div class="features-block">
+            <h2>Вы открыли мир интерактивного телевидения будущего</h2>
+            <div class="features-grid">
+                <div class="feature-item"><div class="feature-icon"><i class="fas fa-film"></i></div><h3>Управление эфиром.</h3><p>Используйте паузу, перемотку, архив до 14 дней.</p></div>
+                <div class="feature-item"><div class="feature-icon"><i class="fas fa-tv"></i></div><h3>Качество картинки.</h3><p>От FULL HD и 4K на большом экране до режима экономии трафика.</p></div>
+                <div class="feature-item"><div class="feature-icon"><i class="fas fa-wifi"></i></div><h3>Дома, в дороге, на даче.</h3><p>Смотрите везде, где есть Интернет.</p></div>
+            </div>
+        </div>
+
+        <div class="features-block">
+            <h2>Выбирайте где и когда смотреть:</h2>
+            <div class="features-grid">
+                <div class="feature-item"><div class="feature-icon"><i class="fas fa-mobile-alt"></i></div><h3>На любом устройстве.</h3><p>Телевизоры AndroidTV, SmartTV, смартфоны, планшеты, ПК.</p></div>
+                <div class="feature-item"><div class="feature-icon"><i class="fas fa-arrows-alt"></i></div><h3>Перенос изображения.</h3><p>Переключайте изображение с одного устройства на другое.</p></div>
+                <div class="feature-item"><div class="feature-icon"><i class="fas fa-piggy-bank"></i></div><h3>Экономия.</h3><p>До 10 устройств с одного аккаунта.</p></div>
+            </div>
+        </div>
+
+        <h2 class="section-title">Интернет + ТВ</h2>
+        <div class="tv-card"><div class="tv-card-left"><h3>Базовый</h3><p>100/200 Мбит/сек (день/ночь)</p></div><div class="tv-card-right"><div class="price">949 руб<small>/30 дней</small></div><a href="https://lk.astsystems.ru/#/login" target="_blank" class="btn-connect-tv">Подключить</a></div></div>
+        <div class="tv-card"><div class="tv-card-left"><h3>Оптимальный</h3><p>250/600 Мбит/сек (день/ночь)</p><span class="feature-badge">+ PREMIER</span></div><div class="tv-card-right"><div class="price">1209 руб<small>/30 дней</small></div><a href="https://lk.astsystems.ru/#/login" target="_blank" class="btn-connect-tv">Подключить</a></div></div>
+        <div class="tv-card"><div class="tv-card-left"><h3>Максимальный</h3><p>500 Мбит/сек (круглосуточно)</p><span class="feature-badge">+ PREMIER</span><span class="feature-badge">Кинотеатр на выбор</span></div><div class="tv-card-right"><div class="price">1599 руб<small>/30 дней</small></div><a href="https://lk.astsystems.ru/#/login" target="_blank" class="btn-connect-tv">Подключить</a></div></div>
+
+        <h2 class="section-title">Основные тарифы</h2>
+        <div class="tv-grid">
+            <div class="tv-grid-card"><div class="tv-icon-bg"><i class="fas fa-tv"></i></div><h4>Стандарт</h4><div class="price">249 руб<small>/30 дней</small></div><div class="channels-count">Каналов: 100+</div><span class="feature-badge">+ PREMIER</span><div><a href="https://lk.astsystems.ru/#/login" target="_blank" class="btn-connect-tv" style="margin-top:12px">Подключить</a></div></div>
+            <div class="tv-grid-card"><div class="tv-icon-bg"><i class="fas fa-star"></i></div><h4>Оптима</h4><div class="price">499 руб<small>/30 дней</small></div><div class="channels-count">Каналов: 150+</div><span class="feature-badge">+ PREMIER</span><div><a href="https://lk.astsystems.ru/#/login" target="_blank" class="btn-connect-tv" style="margin-top:12px">Подключить</a></div></div>
+            <div class="tv-grid-card"><div class="tv-icon-bg"><i class="fas fa-gem"></i></div><h4>Эксклюзив</h4><div class="price">999 руб<small>/30 дней</small></div><div class="channels-count">Каналов: 200+</div><span class="feature-badge">+ PREMIER</span><span class="feature-badge">+ AMEDIATEKA</span><div><a href="https://lk.astsystems.ru/#/login" target="_blank" class="btn-connect-tv" style="margin-top:12px">Подключить</a></div></div>
+            <div class="tv-grid-card"><div class="tv-icon-bg"><i class="fas fa-crown"></i></div><h4>Эксклюзив + Кино</h4><div class="price">1199 руб<small>/30 дней</small></div><div class="channels-count">Каналов: 200+</div><span class="feature-badge">+ AMEDIATEKA</span><span class="feature-badge">+ START</span><span class="feature-badge">+ PREMIER</span><div><a href="https://lk.astsystems.ru/#/login" target="_blank" class="btn-connect-tv" style="margin-top:12px">Подключить</a></div></div>
+        </div>
+    </div>
+</main>
+
+<footer class="footer">
+    <div class="container footer-inner">
+        <div class="footer-left">
+            <a href="index.html">
+                <img src="../images/logo.png" alt="Логотип" class="footer-logo">
+            </a>
+            <div class="footer-links-row">
+                <div class="footer-links-column">
+                    <h4>Домашним</h4>
+                    <a href="home-user/rates.html">Тарифы и услуги</a>
+                    <a href="home-user/televidenie.html">Телевидение</a>
+                    <a href="home-user/advantages.html">Преимущества</a>
+                    <a href="home-user/internet-private-sector.html">Частный сектор</a>
+                    <a href="home-user/videonablyudenie-i-domofony.html">Домофоны и видео</a>
+                </div>
+                <div class="footer-links-column">
+                    <h4>Корпоративным</h4>
+                    <a href="../internet.html">Интернет</a>
+                    <a href="../telephony.html">Телефония</a>
+                    <a href="../video.html">Видеонаблюдение</a>
+                    <a href="../wifi.html">Wi-Fi Hotspot</a>
+                    <a href="../colocation.html">Colocation</a>
+                    <a href="../rent.html">Аренда каналов</a>
+                </div>
+                <div class="footer-links-column">
+                    <h4>Информация</h4>
+                    <a href="../additional-services.html">Бонусы и акции</a>
+                    <a href="../contacts.html">Контакты</a>
+                    <a href="../support.html">Техподдержка</a>
+                    <a href="../login.html">Личный кабинет</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-right">
+            <div class="contacts-title">Контакты</div>
+            <div class="contacts-list">
+                <p><i class="fas fa-map-marker-alt"></i> г. Астрахань, ул. Победы 53, офис 805, 8 этаж</p>
+                <p><i class="fas fa-map-marker-alt"></i> Юридический адрес: 414040, г. Астрахань, ул. Победы, строение 53, офис 165-168А</p>
+                <p><i class="fas fa-headset"></i> Телефон поддержки: +7(8512)238-238, доб. 1</p>
+                <p><i class="fas fa-envelope"></i> support@astsystems.ru</p>
+                <p><i class="fas fa-phone"></i> Телефон абонентского отдела: +7(8512)238-238, доб. 2</p>
+                <p><i class="fas fa-envelope-open-text"></i> post@astsystems.ru</p>
+                <p><i class="fas fa-mobile-alt"></i> +7(8512)238-050</p>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <div class="container"><span>© 2026 Аст-системс. Все права защищены.</span></div>
+    </div>
+</footer>
+
+<script src="../js/script.js"></script>
+<script>
+function updateHeaderAuth() {
+    const currentUser = JSON.parse(sessionStorage.getItem('currentUser') || 'null');
+    const headerActions = document.getElementById('headerActions');
+    if (!headerActions) return;
+    
+    if (currentUser) {
+        if (currentUser.role === 'admin') {
+            headerActions.innerHTML = `<a href="admin/index.html" class="action-link"><i class="fas fa-shield-alt"></i> Админ-панель</a><a href="#" class="action-link support" id="logoutBtn">выйти</a>`;
+        } else {
+            headerActions.innerHTML = `<a href="../dashboard.html" class="action-link"><i class="fas fa-user"></i> ${currentUser.fullname}</a><a href="#" class="action-link support" id="logoutBtn">выйти</a>`;
+        }
+        const logoutBtn = document.getElementById('logoutBtn');
+        if (logoutBtn) {
+            logoutBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                sessionStorage.removeItem('currentUser');
+                window.location.href = '../index.html';
+            });
+        }
+    } else {
+        headerActions.innerHTML = `<a href="../login.html" class="action-link">войти</a><a href="../support.html" class="action-link support">техподдержка</a>`;
+    }
+}
+updateHeaderAuth();
+</script>
+</body>
+</html>

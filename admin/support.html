@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Обращения в поддержку | Админ-панель</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="icon" type="image/png" href="../images/logo.png">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body class="admin-page">
+
+<div class="admin-header">
+    <div class="container">
+        <div class="admin-logo">
+            <i class="fas fa-shield-alt"></i> Админ-панель
+        </div>
+        <div class="admin-nav">
+            <a href="index.html">Заявки</a>
+            <a href="support.html" style="color:#83d03c;">Поддержка</a>
+            <a href="#" class="btn-logout" id="logoutBtn">Выйти</a>
+        </div>
+    </div>
+</div>
+
+<div class="admin-main">
+    <div class="container">
+        <h1 style="margin-bottom: 24px;"><i class="fas fa-headset"></i> Обращения в техподдержку</h1>
+        
+        <div class="filters">
+            <select id="statusFilter">
+                <option value="all">Все статусы</option>
+                <option value="new">Новые</option>
+                <option value="in_progress">В работе</option>
+                <option value="resolved">Решены</option>
+                <option value="closed">Закрыты</option>
+            </select>
+            <input type="text" id="searchInput" placeholder="Поиск по имени, email или телефону">
+            <button id="searchBtn"><i class="fas fa-search"></i> Поиск</button>
+            <button id="refreshBtn"><i class="fas fa-sync-alt"></i> Обновить</button>
+        </div>
+        
+        <div class="stats-grid" id="statsGrid">
+            <div class="stat-card"><div class="number" id="totalCount">-</div><div class="label">Всего</div></div>
+            <div class="stat-card"><div class="number" id="newCount">-</div><div class="label">Новые</div></div>
+            <div class="stat-card"><div class="number" id="progressCount">-</div><div class="label">В работе</div></div>
+            <div class="stat-card"><div class="number" id="resolvedCount">-</div><div class="label">Решены/Закрыты</div></div>
+        </div>
+        
+        <div class="applications-table">
+            <table>
+                <thead><tr><th>ID</th><th>Дата</th><th>Клиент</th><th>Тема</th><th>Сообщение</th><th>Статус</th><th>Действия</th></tr></thead>
+                <tbody id="supportTableBody"><tr><td colspan="7" class="loading">Загрузка...</td></tr></tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<div id="responseModal" class="modal">
+    <div class="modal-content">
+        <h3><i class="fas fa-reply"></i> Ответ на обращение</h3>
+        <input type="hidden" id="responseId">
+        <div id="requestInfo" style="background:#f8fafd; padding:12px; border-radius:12px; margin-bottom:16px; font-size:0.85rem;"></div>
+        <select id="responseStatus">
+            <option value="new">Новое</option>
+            <option value="in_progress">В работе</option>
+            <option value="resolved">Решено</option>
+            <option value="closed">Закрыто</option>
+        </select>
+        <textarea id="responseText" rows="4" placeholder="Введите ответ пользователю..."></textarea>
+        <div class="modal-buttons">
+            <button class="btn-save" id="saveResponseBtn">Отправить ответ</button>
+            <button class="btn-cancel" id="closeModalBtn">Отмена</button>
+        </div>
+    </div>
+</div>
+
+<script>
+let currentRequests = [];
+
+function checkAdminAuth() {
+    const currentUser = JSON.parse(sessionStorage.getItem('currentUser') || 'null');
+    if (!currentUser || currentUser.role !== 'admin') {
+        window.location.href = '../login.html';
+        return false;
+    }
+    return true;
+}
+
+function loadSupportRequests() {
+    const status = document.getElementById('statusFilter').value;
+    const search = document.getElementById('searchInput').value.toLowerCase();
+    
+    let requests = JSON.parse(localStorage.getItem('support_requests') || '[]');
+    
+    if (status !== 'all') {
+        requests = requests.filter(r => r.status === status);
+    }
+    if (search) {
+        requests = requests.filter(r => r.name.toLowerCase().includes(search) || 
+                                      r.email.toLowerCase().includes(search) || 
+                                      r.phone.includes(search));
+    }
+    
+    currentRequests = requests;
+    renderTable(currentRequests);
+    updateStats(currentRequests);
+}
+
+function getTopicText(topic) {
+    const topics = {
+        'connection': '🔌 Проблемы с подключением',
+        'speed': '⚡ Низкая скорость',
+        'tv': '📺 Проблемы с ТВ',
+        'payment': '💰 Вопросы по оплате',
+        'equipment': '🖥️ Неисправность оборудования',
+        'other': '📝 Другое'
+    };
+    return topics[topic] || topic;
+}
+
+function getStatusBadge(status) {
+    const classes = { 'new': 'status-new', 'in_progress': 'status-in_progress', 'resolved': 'status-completed', 'closed': 'status-rejected' };
+    const texts = { 'new': 'Новое', 'in_progress': 'В работе', 'resolved': 'Решено', 'closed': 'Закрыто' };
+    return `<span class="status-badge ${classes[status]}">${texts[status]}</span>`;
+}
+
+function renderTable(requests) {
+    const tbody = document.getElementById('supportTableBody');
+    if (!requests.length) {
+        tbody.innerHTML = '<tr><td colspan="7" class="loading">Нет обращений</td></tr>';
+        return;
+    }
+    
+    tbody.innerHTML = requests.map(req => {
+        const date = new Date(req.created_at).toLocaleDateString('ru-RU') + ' ' + new Date(req.created_at).toLocaleTimeString('ru-RU', {hour:'2-digit', minute:'2-digit'});
+        const message = req.message.length > 50 ? req.message.substring(0, 50) + '...' : req.message;
+        return `<tr>
+            <td>${req.id}</td>
+            <td>${date}</td>
+            <td><strong>${escapeHtml(req.name)}</strong><br><small>${escapeHtml(req.email)}<br>${escapeHtml(req.phone)}</small></td>
+            <td>${getTopicText(req.topic)}</td>
+            <td>${escapeHtml(message)}</td>
+            <td>${getStatusBadge(req.status)}</td>
+            <td><div class="action-buttons"><button class="btn-edit" onclick="openResponseModal(${req.id})"><i class="fas fa-reply"></i> Ответить</button></div></td>
+        </tr>`;
+    }).join('');
+}
+
+function updateStats(requests) {
+    document.getElementById('totalCount').textContent = requests.length;
+    document.getElementById('newCount').textContent = requests.filter(r => r.status === 'new').length;
+    document.getElementById('progressCount').textContent = requests.filter(r => r.status === 'in_progress').length;
+    document.getElementById('resolvedCount').textContent = requests.filter(r => r.status === 'resolved' || r.status === 'closed').length;
+}
+
+function openResponseModal(id) {
+    const request = currentRequests.find(r => r.id == id);
+    if (!request) return;
+    
+    document.getElementById('responseId').value = id;
+    document.getElementById('requestInfo').innerHTML = `
+        <strong>От:</strong> ${escapeHtml(request.name)} (${escapeHtml(request.email)})<br>
+        <strong>Тема:</strong> ${getTopicText(request.topic)}<br>
+        <strong>Сообщение:</strong> ${escapeHtml(request.message)}
+    `;
+    document.getElementById('responseStatus').value = request.status;
+    document.getElementById('responseText').value = request.admin_response || '';
+    document.getElementById('responseModal').classList.add('active');
+}
+
+function saveResponse() {
+    const id = parseInt(document.getElementById('responseId').value);
+    const newStatus = document.getElementById('responseStatus').value;
+    const newResponse = document.getElementById('responseText').value;
+    
+    let requests = JSON.parse(localStorage.getItem('support_requests') || '[]');
+    const index = requests.findIndex(r => r.id === id);
+    if (index !== -1) {
+        requests[index].status = newStatus;
+        requests[index].admin_response = newResponse;
+        localStorage.setItem('support_requests', JSON.stringify(requests));
+        document.getElementById('responseModal').classList.remove('active');
+        loadSupportRequests();
+    } else {
+        alert('Ошибка при сохранении');
+    }
+}
+
+function closeModal() {
+    document.getElementById('responseModal').classList.remove('active');
+}
+
+function escapeHtml(str) {
+    if (!str) return '';
+    return str.replace(/[&<>]/g, function(m) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[m];
+    });
+}
+
+if (checkAdminAuth()) {
+    loadSupportRequests();
+}
+
+document.getElementById('searchBtn').addEventListener('click', loadSupportRequests);
+document.getElementById('statusFilter').addEventListener('change', loadSupportRequests);
+document.getElementById('refreshBtn').addEventListener('click', loadSupportRequests);
+document.getElementById('saveResponseBtn').addEventListener('click', saveResponse);
+document.getElementById('closeModalBtn').addEventListener('click', closeModal);
+document.getElementById('logoutBtn').addEventListener('click', (e) => {
+    e.preventDefault();
+    sessionStorage.removeItem('currentUser');
+    window.location.href = '../index.html';
+});
+</script>
+</body>
+</html>

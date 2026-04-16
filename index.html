@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Главная | Современный сервис</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="icon" type="image/png" href="images/logo.png">
+</head>
+<body>
+
+<header class="header">
+    <div class="container header-inner">
+        <div class="logo-area">
+            <a href="index.html">
+                <img src="images/logo.png" alt="Логотип" class="logo-img">
+            </a>
+        </div>
+        <nav class="nav-links">
+            <div class="dropdown">
+          <a href="#" class="nav-link dropdown-toggle">домашним пользователям</a>
+            <div class="dropdown-menu">
+                <a href="home-user/rates.html">Тарифы и услуги</a>
+                <a href="home-user/televidenie.html">Телевидение</a>
+                <a href="home-user/advantages.html">Преимущества</a>
+                <a href="home-user/internet-private-sector.html">Частный сектор</a>
+                <a href="home-user/videonablyudenie-i-domofony.html">Домофоны и видеонаблюдение</a>
+            </div>
+</div>
+            <div class="dropdown">
+            <a href="#" class="nav-link dropdown-toggle">корпоративным пользователям</a>
+            <div class="dropdown-menu">
+                <a href="internet.html">Интернет</a>
+                <a href="telephony.html">Телефония</a>
+                <a href="video.html">Видеонаблюдение</a>
+                <a href="wifi.html">Wi-Fi Hotspot</a>
+            </div>
+</div>
+            <a href="contacts.html" class="nav-link">контактная информация</a>
+        </nav>
+        <div class="header-actions" id="headerActions">
+            <a href="login.html" class="action-link">войти</a>
+            <a href="support.html" class="action-link support">техподдержка</a>
+        </div>
+    </div>
+</header>
+
+<main>
+    <!-- СЕКЦИЯ БАННЕРОВ (карусель) -->
+    <section class="banner-section">
+        <div class="container banner-container">
+            <div class="carousel">
+                <div class="carousel-inner" id="carouselInner">
+                    <div class="carousel-item">
+                        <img src="images/banner1.png" alt="Баннер 1" class="banner-img">
+                        <div class="banner-btn-wrap">
+                            <a href="internet.html" class="btn-connect" data-page="page-speed">подключиться</a>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <img src="images/banner2.png" alt="Баннер 2" class="banner-img">
+                        <div class="banner-btn-wrap">
+                            <a href="home-user/rates.html" class="btn-connect" data-page="page-tv">подключиться</a>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <img src="images/banner3.png" alt="Баннер 3" class="banner-img">
+                        <div class="banner-btn-wrap">
+                            <a href="additional-services.html" class="btn-connect" data-page="page-cloud">подключиться</a>
+                        </div>
+                    </div>
+                </div>
+                <button class="carousel-btn prev" id="prevBtn"><i class="fas fa-chevron-left"></i></button>
+                <button class="carousel-btn next" id="nextBtn"><i class="fas fa-chevron-right"></i></button>
+                <div class="carousel-dots" id="carouselDots"></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="info-company">
+        <div class="container">
+            <div class="company-text">
+                <h2>Будущее начинается с нами</h2>
+                <p>ООО "Аст-системс" было основано в 2006г и работает в сфере телекоммуникаций. Компания предлагает высокое качество услуг, доступные цены и стремление обеспечить максимум удобства для клиентов.</p>
+                <p>ООО "Аст-системс" предоставляет следующие виды услуг:</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="services">
+        <div class="container">
+        <div class="services-grid">
+            <div class="service-card"><h3>Доступ в Интернет по выделенным каналам</h3><p>Для корпоративных пользователей</p></div>
+            <div class="service-card"><h3>Высокоскоростной доступ в Интернет</h3><p>Для дома</p></div>
+            <div class="service-card"><h3>Построение ЛВС зданий</h3><p>«Домашние Сети» и подключение к Интернету</p></div>
+            <div class="service-card"><h3>Услуги электронной почты</h3><p>Профессиональные почтовые решения</p></div>
+            <div class="service-card"><h3>Colocation</h3><p>Размещение сервера на площадке АстСистемс</p></div>
+            <div class="service-card"><h3>Wi-Fi Hotspot'ы</h3><p>Организация точек доступа</p></div>
+            <div class="service-card"><h3>Аренда каналов связи</h3><p>Предоставление в аренду</p></div>
+        </div>
+        </div>
+    </section>
+
+    <section class="two-categories">
+        <div class="container two-cats-grid">
+            <div class="category-card home-card">
+                <h3>Домашним пользователям</h3>
+                <p>Тарифы для всей семьи: интернет, ТВ, мобильная связь. Выгодные пакеты и акции.</p>
+                <a href="home-user/rates.html" class="btn-outline">подробнее</a>
+            </div>
+            <div class="category-card corp-card">
+                <h3>Корпоративным пользователям</h3>
+                <p>Выделенные линии, серверная инфраструктура, SLA, защита от DDoS.</p>
+                <a href="internet.html" class="btn-outline">подробнее</a>
+            </div>
+        </div>
+    </section>
+
+<section class="bonus-section">
+    <div class="container">
+        <div class="bonus-block">
+            <div class="bonus-icon">
+                <i class="fas fa-tags"></i>
+            </div>
+            <h3>Бонусы и акции</h3>
+            <p>Специальные предложения и скидки для наших клиентов</p>
+            <a href="additional-services.html" class="bonus-btn">Узнать подробнее →</a>
+        </div>
+    </div>
+</section>
+
+    <section class="application">
+        <div class="container">
+            <h2>Как подать заявку</h2>
+            <div class="apply-steps">
+                <div class="step">1. Оставьте заявку онлайн</div>
+                <div class="step">2. Менеджер свяжется с вами</div>
+                <div class="step">3. Заключение договора удалённо</div>
+            </div>
+            <div class="contact-block">
+                <div class="phone-call">
+                    <i class="fas fa-phone-alt"></i>
+                    <span class="phone-number">238-238 доб.2</span>
+                    <p>Позвоните нам для консультации</p>
+                </div>
+                <div class="form-request">
+                    <h4>Или заполните форму</h4>
+                    <form id="callbackForm">
+                        <input type="text" id="formName" placeholder="Ваше имя" required>
+                        <input type="email" id="formEmail" placeholder="Электронная почта" required>
+                        <input type="tel" id="formPhone" placeholder="Номер телефона" required>
+                        <button type="submit" class="btn-submit">Отправить заявку</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="footer">
+    <div class="container footer-inner">
+        <div class="footer-left">
+            <a href="index.html">
+                <img src="images/logo.png" alt="Логотип" class="footer-logo">
+            </a>
+            <div class="footer-links-row">
+                <div class="footer-links-column">
+                    <h4>Домашним</h4>
+                    <a href="home-user/rates.html">Тарифы и услуги</a>
+                    <a href="home-user/televidenie.html">Телевидение</a>
+                    <a href="home-user/advantages.html">Преимущества</a>
+                    <a href="home-user/internet-private-sector.html">Частный сектор</a>
+                    <a href="home-user/videonablyudenie-i-domofony.html">Домофоны и видео</a>
+                </div>
+                <div class="footer-links-column">
+                    <h4>Корпоративным</h4>
+                    <a href="internet.html">Интернет</a>
+                    <a href="telephony.html">Телефония</a>
+                    <a href="video.html">Видеонаблюдение</a>
+                    <a href="wifi.html">Wi-Fi Hotspot</a>
+                    <a href="colocation.html">Colocation</a>
+                    <a href="rent.html">Аренда каналов</a>
+                </div>
+                <div class="footer-links-column">
+                    <h4>Информация</h4>
+                    <a href="additional-services.html">Бонусы и акции</a>
+                    <a href="contacts.html">Контакты</a>
+                    <a href="support.html">Техподдержка</a>
+                    <a href="login.html">Личный кабинет</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-right">
+            <div class="contacts-title">Контакты</div>
+            <div class="contacts-list">
+                <p><i class="fas fa-map-marker-alt"></i> г. Астрахань, ул. Победы 53, офис 805, 8 этаж</p>
+                <p><i class="fas fa-map-marker-alt"></i> Юридический адрес: 414040, г. Астрахань, ул. Победы, строение 53, офис 165-168А</p>
+                <p><i class="fas fa-headset"></i> Телефон поддержки: +7(8512)238-238, доб. 1</p>
+                <p><i class="fas fa-envelope"></i> support@astsystems.ru</p>
+                <p><i class="fas fa-phone"></i> Телефон абонентского отдела: +7(8512)238-238, доб. 2</p>
+                <p><i class="fas fa-envelope-open-text"></i> post@astsystems.ru</p>
+                <p><i class="fas fa-mobile-alt"></i> +7(8512)238-050</p>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <div class="container"><span>© 2026 Аст-системс. Все права защищены.</span></div>
+    </div>
+</footer>
+
+<script src="js/script.js"></script>
+<script>
+// ==================== ИМИТАЦИЯ ХРАНЕНИЯ ДАННЫХ ====================
+
+// Инициализация хранилищ
+if (!localStorage.getItem('applications')) {
+    localStorage.setItem('applications', JSON.stringify([]));
+}
+if (!localStorage.getItem('support_requests')) {
+    localStorage.setItem('support_requests', JSON.stringify([]));
+}
+if (!localStorage.getItem('users')) {
+    // Предустановленный админ
+    const defaultUsers = [
+        { id: 1, fullname: 'Администратор', email: 'admin@astsystems.ru', phone: '+7(8512)238-238', password: 'admin123', role: 'admin' }
+    ];
+    localStorage.setItem('users', JSON.stringify(defaultUsers));
+}
+
+// Функция для обновления шапки (показывает имя пользователя или кнопки входа)
+function updateHeaderAuth() {
+    const currentUser = JSON.parse(sessionStorage.getItem('currentUser') || 'null');
+    const headerActions = document.getElementById('headerActions');
+    if (currentUser) {
+        if (currentUser.role === 'admin') {
+            headerActions.innerHTML = `<a href="admin/index.html" class="action-link"><i class="fas fa-shield-alt"></i> Админ-панель</a><a href="#" class="action-link support" id="logoutBtn">выйти</a>`;
+        } else {
+            headerActions.innerHTML = `<a href="dashboard.html" class="action-link"><i class="fas fa-user"></i> ${currentUser.fullname}</a><a href="#" class="action-link support" id="logoutBtn">выйти</a>`;
+        }
+        const logoutBtn = document.getElementById('logoutBtn');
+        if (logoutBtn) {
+            logoutBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                sessionStorage.removeItem('currentUser');
+                window.location.href = 'index.html';
+            });
+        }
+    } else {
+        headerActions.innerHTML = `<a href="login.html" class="action-link">войти</a><a href="support.html" class="action-link support">техподдержка</a>`;
+    }
+}
+
+// Отправка заявки на подключение (сохраняем в localStorage)
+document.getElementById('callbackForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    
+    const name = document.getElementById('formName').value.trim();
+    const email = document.getElementById('formEmail').value.trim();
+    const phone = document.getElementById('formPhone').value.trim();
+    
+    if(!name || !email || !phone) {
+        alert('Пожалуйста, заполните все поля');
+        return;
+    }
+    
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if(!emailPattern.test(email)) {
+        alert('Введите корректный email');
+        return;
+    }
+    
+    // Создаем заявку
+    const applications = JSON.parse(localStorage.getItem('applications') || '[]');
+    const newApp = {
+        id: Date.now(),
+        name: name,
+        email: email,
+        phone: phone,
+        status: 'new',
+        admin_comment: '',
+        created_at: new Date().toISOString(),
+        type: 'connection'
+    };
+    applications.push(newApp);
+    localStorage.setItem('applications', JSON.stringify(applications));
+    
+    alert('Заявка отправлена! Менеджер свяжется с вами.');
+    document.getElementById('callbackForm').reset();
+});
+
+// Карусель
+let currentIndex = 0;
+const carouselInner = document.getElementById('carouselInner');
+const items = document.querySelectorAll('.carousel-item');
+const totalItems = items.length;
+const prevBtn = document.getElementById('prevBtn');
+const nextBtn = document.getElementById('nextBtn');
+const dotsContainer = document.getElementById('carouselDots');
+
+function updateCarousel() {
+    carouselInner.style.transform = `translateX(-${currentIndex * 100}%)`;
+    document.querySelectorAll('.dot').forEach((dot, idx) => {
+        dot.classList.toggle('active', idx === currentIndex);
+    });
+}
+
+function createDots() {
+    dotsContainer.innerHTML = '';
+    for (let i = 0; i < totalItems; i++) {
+        const dot = document.createElement('div');
+        dot.classList.add('dot');
+        if (i === currentIndex) dot.classList.add('active');
+        dot.addEventListener('click', () => {
+            currentIndex = i;
+            updateCarousel();
+            resetAutoSlide();
+        });
+        dotsContainer.appendChild(dot);
+    }
+}
+
+let autoSlideInterval;
+function startAutoSlide() {
+    autoSlideInterval = setInterval(() => {
+        currentIndex = (currentIndex + 1) % totalItems;
+        updateCarousel();
+    }, 5000);
+}
+function resetAutoSlide() {
+    clearInterval(autoSlideInterval);
+    startAutoSlide();
+}
+
+if (carouselInner && totalItems > 0) {
+    createDots();
+    startAutoSlide();
+    prevBtn?.addEventListener('click', () => {
+        currentIndex = (currentIndex - 1 + totalItems) % totalItems;
+        updateCarousel();
+        resetAutoSlide();
+    });
+    nextBtn?.addEventListener('click', () => {
+        currentIndex = (currentIndex + 1) % totalItems;
+        updateCarousel();
+        resetAutoSlide();
+    });
+}
+
+updateHeaderAuth();
+</script>
+</body>
+</html>

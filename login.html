@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вход | Аст-системс</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" type="image/png" href="images/logo.png">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="container header-inner">
+        <div class="logo-area">
+            <a href="index.html"><img src="images/logo.png" alt="Логотип" class="logo-img"></a>
+        </div>
+        <nav class="nav-links">
+            <div class="dropdown">
+          <a href="#" class="nav-link dropdown-toggle">домашним пользователям</a>
+            <div class="dropdown-menu">
+                <a href="home-user/rates.html">Тарифы и услуги</a>
+                <a href="home-user/televidenie.html">Телевидение</a>
+                <a href="home-user/advantages.html">Преимущества</a>
+                <a href="home-user/internet-private-sector.html">Частный сектор</a>
+                <a href="home-user/videonablyudenie-i-domofony.html">Домофоны и видеонаблюдение</a>
+            </div>
+</div>
+            <div class="dropdown">
+            <a href="#" class="nav-link dropdown-toggle">корпоративным пользователям</a>
+            <div class="dropdown-menu">
+                <a href="internet.html">Интернет</a>
+                <a href="telephony.html">Телефония</a>
+                <a href="video.html">Видеонаблюдение</a>
+                <a href="wifi.html">Wi-Fi Hotspot</a>
+            </div>
+</div>
+            <a href="contacts.html" class="nav-link">контактная информация</a>
+        </nav>
+        <div class="header-actions">
+            <a href="login.html" class="action-link">войти</a>
+            <a href="support.html" class="action-link support">техподдержка</a>
+        </div>
+    </div>
+</header>
+
+<main>
+    <div class="auth-page">
+        <div class="auth-card">
+            <h1>Вход</h1>
+            <p class="subtitle">Войдите в свой аккаунт</p>
+            <div id="errorMessage" class="error-message"></div>
+            <div id="successMessage" class="success-message"></div>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label>Электронная почта</label>
+                    <input type="email" id="email" placeholder="admin@astsystems.ru" required>
+                </div>
+                <div class="form-group">
+                    <label>Пароль</label>
+                    <input type="password" id="password" placeholder="Ваш пароль" required>
+                </div>
+                <button type="submit" class="btn-auth">Войти</button>
+            </form>
+            <div class="auth-footer">
+                Нет аккаунта? <a href="register.html">Зарегистрироваться</a>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer class="footer">
+    <div class="container footer-inner">
+        <div class="footer-left">
+            <a href="index.html">
+                <img src="images/logo.png" alt="Логотип" class="footer-logo">
+            </a>
+            <div class="footer-links-row">
+                <div class="footer-links-column">
+                    <h4>Домашним</h4>
+                    <a href="home-user/rates.html">Тарифы и услуги</a>
+                    <a href="home-user/televidenie.html">Телевидение</a>
+                    <a href="home-user/advantages.html">Преимущества</a>
+                    <a href="home-user/internet-private-sector.html">Частный сектор</a>
+                    <a href="home-user/videonablyudenie-i-domofony.html">Домофоны и видео</a>
+                </div>
+                <div class="footer-links-column">
+                    <h4>Корпоративным</h4>
+                    <a href="internet.html">Интернет</a>
+                    <a href="telephony.html">Телефония</a>
+                    <a href="video.html">Видеонаблюдение</a>
+                    <a href="wifi.html">Wi-Fi Hotspot</a>
+                    <a href="colocation.html">Colocation</a>
+                    <a href="rent.html">Аренда каналов</a>
+                </div>
+                <div class="footer-links-column">
+                    <h4>Информация</h4>
+                    <a href="additional-services.html">Бонусы и акции</a>
+                    <a href="contacts.html">Контакты</a>
+                    <a href="support.html">Техподдержка</a>
+                    <a href="login.html">Личный кабинет</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-right">
+            <div class="contacts-title">Контакты</div>
+            <div class="contacts-list">
+                <p><i class="fas fa-map-marker-alt"></i> г. Астрахань, ул. Победы 53, офис 805, 8 этаж</p>
+                <p><i class="fas fa-map-marker-alt"></i> Юридический адрес: 414040, г. Астрахань, ул. Победы, строение 53, офис 165-168А</p>
+                <p><i class="fas fa-headset"></i> Телефон поддержки: +7(8512)238-238, доб. 1</p>
+                <p><i class="fas fa-envelope"></i> support@astsystems.ru</p>
+                <p><i class="fas fa-phone"></i> Телефон абонентского отдела: +7(8512)238-238, доб. 2</p>
+                <p><i class="fas fa-envelope-open-text"></i> post@astsystems.ru</p>
+                <p><i class="fas fa-mobile-alt"></i> +7(8512)238-050</p>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <div class="container"><span>© 2026 Аст-системс. Все права защищены.</span></div>
+    </div>
+</footer>
+
+<script>
+document.getElementById('loginForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    const email = document.getElementById('email').value.trim();
+    const password = document.getElementById('password').value;
+    const errorDiv = document.getElementById('errorMessage');
+    const successDiv = document.getElementById('successMessage');
+    
+    errorDiv.style.display = 'none';
+    successDiv.style.display = 'none';
+    
+    // Получаем список пользователей
+    const users = JSON.parse(localStorage.getItem('users') || '[]');
+    const user = users.find(u => u.email === email && u.password === password);
+    
+    if (user) {
+        // Сохраняем в сессию текущего пользователя
+        sessionStorage.setItem('currentUser', JSON.stringify({
+            id: user.id,
+            fullname: user.fullname,
+            email: user.email,
+            role: user.role
+        }));
+        
+        successDiv.textContent = 'Вход выполнен успешно!';
+        successDiv.style.display = 'block';
+        
+        setTimeout(() => {
+            if (user.role === 'admin') {
+                window.location.href = 'admin/index.html';
+            } else {
+                window.location.href = 'dashboard.html';
+            }
+        }, 1000);
+    } else {
+        errorDiv.textContent = 'Неверный email или пароль';
+        errorDiv.style.display = 'block';
+    }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Преимущества | Аст-системс</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="icon" type="image/png" href="../images/logo.png">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        .advantages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+        .advantage-card {
+            background: #f8fafd;
+            border-radius: 24px;
+            padding: 28px 24px;
+            border: 1px solid #eef2f6;
+            transition: all 0.2s ease;
+            height: 100%;
+        }
+        .advantage-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08);
+            border-color: #83d03c50;
+        }
+        .advantage-icon {
+            width: 60px;
+            height: 60px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+        .advantage-icon i { font-size: 1.8rem; color: #83d03c; }
+        .advantage-card h3 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 16px;
+            color: #1da5fd;
+        }
+        .advantage-card p, .advantage-card ul {
+            color: #2d3e50;
+            line-height: 1.5;
+            font-size: 0.95rem;
+        }
+        .advantage-card ul { padding-left: 20px; margin-top: 8px; }
+        .advantage-card li { margin-bottom: 8px; }
+        .info-section {
+            background: #f8fafd;
+            border-radius: 24px;
+            padding: 32px;
+            margin: 40px 0;
+        }
+        .info-section h2 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: #1e293b;
+            border-left: 4px solid #83d03c;
+            padding-left: 16px;
+        }
+        .info-section p { margin-bottom: 16px; line-height: 1.5; }
+        .contact-phone {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #1da5fd;
+        }
+        @media (max-width: 768px) { .advantages-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+
+<header class="header">
+    <div class="container header-inner">
+        <div class="logo-area">
+            <a href="../index.html">
+                <img src="../images/logo.png" alt="Логотип" class="logo-img">
+            </a>
+        </div>
+        <nav class="nav-links">
+                        <div class="dropdown">
+          <a href="#" class="nav-link dropdown-toggle">домашним пользователям</a>
+            <div class="dropdown-menu">
+                <a href="rates.html   ">Тарифы и услуги</a>
+                <a href="televidenie.html">Телевидение</a>
+                <a href="advantages.html">Преимущества</a>
+                <a href="internet-private-sector.html">Частный сектор</a>
+                <a href="videonablyudenie-i-domofony.html">Домофоны и видеонаблюдение</a>
+            </div>
+</div>
+            <div class="dropdown">
+            <a href="#" class="nav-link dropdown-toggle">корпоративным пользователям</a>
+            <div class="dropdown-menu">
+                <a href="../internet.html">Интернет</a>
+                <a href="../telephony.html">Телефония</a>
+                <a href="../video.html">Видеонаблюдение</a>
+                <a href="../wifi.html">Wi-Fi Hotspot</a>
+            </div>
+</div>
+            <a href="../contacts.html" class="nav-link">контактная информация</a>
+        </nav>
+        <div class="header-actions" id="headerActions">
+            <a href="../login.html" class="action-link">войти</a>
+            <a href="../support.html" class="action-link support">техподдержка</a>
+        </div>
+    </div>
+</header>
+
+<main>
+    <div class="container" style="padding: 40px 32px;">
+        <h1 style="font-size: 2.5rem; font-weight: 700; margin-bottom: 16px;">Преимущества компании «Аст-Системс»</h1>
+        <p style="font-size: 1.1rem; color: #64748b; margin-bottom: 40px;">Качественный интернет — надёжная связь и высокая скорость</p>
+
+        <div class="advantages-grid">
+            <div class="advantage-card"><div class="advantage-icon"><i class="fas fa-network-wired"></i></div><h3>Волоконно-оптические линии</h3><p>Дома подключены по волоконно-оптическим линиям связи с использованием современного активного оборудования и резервных каналов.</p></div>
+            <div class="advantage-card"><div class="advantage-icon"><i class="fas fa-chart-line"></i></div><h3>Гибкая система тарифов</h3><p>Возможность подневной оплаты позволяет выбрать тариф, который подойдёт именно Вам.</p></div>
+            <div class="advantage-card"><div class="advantage-icon"><i class="fas fa-wifi"></i></div><h3>Бесплатный локальный трафик</h3><p>Локальный трафик внутри сети не тарифицируется.</p></div>
+            <div class="advantage-card"><div class="advantage-icon"><i class="fas fa-rocket"></i></div><h3>Высокая скорость</h3><p>Технология подключения обеспечивает скорость до 100 Мбит/с в локальной сети на всех тарифах.</p></div>
+            <div class="advantage-card"><div class="advantage-icon"><i class="fas fa-headset"></i></div><h3>Круглосуточная поддержка</h3><p>Квалифицированная техническая поддержка работает 24/7.</p></div>
+            <div class="advantage-card"><div class="advantage-icon"><i class="fas fa-gift"></i></div><h3>Бесплатное подключение</h3><p>2 первых тестовых дня бесплатно. Подключение — бесплатно.</p></div>
+        </div>
+
+        <div class="info-section">
+            <h2>Подключение</h2>
+            <p>Для подключения Вы можете позвонить по телефону <strong class="contact-phone">238-238</strong> доб.2 и оставить заявку на подключение, либо оставить заявку на подключение на сайте.</p>
+        </div>
+
+        <div class="info-section">
+            <h2>Удобная система оплаты</h2>
+            <ul><li>Через сервис Юkassa</li><li>При помощи Сбербанк</li></ul>
+        </div>
+
+        <div class="advantages-grid">
+            <div class="advantage-card"><div class="advantage-icon"><i class="fas fa-shield-alt"></i></div><h3>Безопасность</h3><ul><li>Технология dot1Q защищает Ваш канал связи</li><li>Привязка к порту по MAC-адресу и IP-адресу</li></ul></div>
+            <div class="advantage-card"><div class="advantage-icon"><i class="fas fa-plug"></i></div><h3>Технология подключения</h3><ul><li>Подключения PPPoE и VPN не используются</li><li>Отсутствует ограничение на время сессии</li><li>Не используется логин и пароль</li></ul></div>
+            <div class="advantage-card"><div class="advantage-icon"><i class="fas fa-server"></i></div><h3>Оборудование</h3><p>Использование управляемых коммутаторов второго уровня.</p></div>
+        </div>
+    </div>
+</main>
+
+<footer class="footer">
+    <div class="container footer-inner">
+        <div class="footer-left">
+            <a href="index.html">
+                <img src="../images/logo.png" alt="Логотип" class="footer-logo">
+            </a>
+            <div class="footer-links-row">
+                <div class="footer-links-column">
+                    <h4>Домашним</h4>
+                    <a href="home-user/rates.html">Тарифы и услуги</a>
+                    <a href="home-user/televidenie.html">Телевидение</a>
+                    <a href="home-user/advantages.html">Преимущества</a>
+                    <a href="home-user/internet-private-sector.html">Частный сектор</a>
+                    <a href="home-user/videonablyudenie-i-domofony.html">Домофоны и видео</a>
+                </div>
+                <div class="footer-links-column">
+                    <h4>Корпоративным</h4>
+                    <a href="../internet.html">Интернет</a>
+                    <a href="../telephony.html">Телефония</a>
+                    <a href="../video.html">Видеонаблюдение</a>
+                    <a href="../wifi.html">Wi-Fi Hotspot</a>
+                    <a href="../colocation.html">Colocation</a>
+                    <a href="../rent.html">Аренда каналов</a>
+                </div>
+                <div class="footer-links-column">
+                    <h4>Информация</h4>
+                    <a href="../additional-services.html">Бонусы и акции</a>
+                    <a href="../contacts.html">Контакты</a>
+                    <a href="../support.html">Техподдержка</a>
+                    <a href="../login.html">Личный кабинет</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-right">
+            <div class="contacts-title">Контакты</div>
+            <div class="contacts-list">
+                <p><i class="fas fa-map-marker-alt"></i> г. Астрахань, ул. Победы 53, офис 805, 8 этаж</p>
+                <p><i class="fas fa-map-marker-alt"></i> Юридический адрес: 414040, г. Астрахань, ул. Победы, строение 53, офис 165-168А</p>
+                <p><i class="fas fa-headset"></i> Телефон поддержки: +7(8512)238-238, доб. 1</p>
+                <p><i class="fas fa-envelope"></i> support@astsystems.ru</p>
+                <p><i class="fas fa-phone"></i> Телефон абонентского отдела: +7(8512)238-238, доб. 2</p>
+                <p><i class="fas fa-envelope-open-text"></i> post@astsystems.ru</p>
+                <p><i class="fas fa-mobile-alt"></i> +7(8512)238-050</p>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <div class="container"><span>© 2026 Аст-системс. Все права защищены.</span></div>
+    </div>
+</footer>
+
+<script src="../js/script.js"></script>
+<script>
+function updateHeaderAuth() {
+    const currentUser = JSON.parse(sessionStorage.getItem('currentUser') || 'null');
+    const headerActions = document.getElementById('headerActions');
+    if (!headerActions) return;
+    
+    if (currentUser) {
+        if (currentUser.role === 'admin') {
+            headerActions.innerHTML = `<a href="admin/index.html" class="action-link"><i class="fas fa-shield-alt"></i> Админ-панель</a><a href="#" class="action-link support" id="logoutBtn">выйти</a>`;
+        } else {
+            headerActions.innerHTML = `<a href="../dashboard.html" class="action-link"><i class="fas fa-user"></i> ${currentUser.fullname}</a><a href="#" class="action-link support" id="logoutBtn">выйти</a>`;
+        }
+        const logoutBtn = document.getElementById('logoutBtn');
+        if (logoutBtn) {
+            logoutBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                sessionStorage.removeItem('currentUser');
+                window.location.href = '../index.html';
+            });
+        }
+    } else {
+        headerActions.innerHTML = `<a href="../login.html" class="action-link">войти</a><a href="../support.html" class="action-link support">техподдержка</a>`;
+    }
+}
+updateHeaderAuth();
+</script>
+</body>
+</html>

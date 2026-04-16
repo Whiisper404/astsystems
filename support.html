@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Техподдержка | Аст-системс</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" type="image/png" href="images/logo.png">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        .support-page {
+            padding: 48px 0 64px;
+            background: #f8fafd;
+            min-height: calc(100vh - 200px);
+        }
+        
+        .support-header {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+        
+        .support-header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: #000;
+        }
+        
+        .support-header p {
+            font-size: 1.1rem;
+            color: #64748b;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .support-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+        
+        @media (max-width: 860px) {
+            .support-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* Карточка с контактами (новый стиль - как на главной) */
+        .contacts-card {
+            background: white;
+            border-radius: 28px;
+            padding: 32px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.05);
+        }
+        
+        .contacts-card h2 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 28px;
+            color: #83d03c;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .support-cards-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-bottom: 24px;
+        }
+        
+        .support-card {
+            background: #f8fafd;
+            border-radius: 20px;
+            padding: 24px 16px;
+            text-align: center;
+            transition: all 0.2s;
+            border: 1px solid #eef2f6;
+        }
+        
+        .support-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.08);
+            border-color: #83d03c;
+        }
+        
+        .support-card-icon {
+            width: 56px;
+            height: 56px;
+            background: #e0f2fe;
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+        }
+        
+        .support-card-icon i {
+            font-size: 1.8rem;
+            color: #1da5fd;
+        }
+        
+        .support-card h3 {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #0f172a;
+            margin-bottom: 8px;
+        }
+        
+        .support-card-value {
+            display: block;
+            font-size: 1rem;
+            font-weight: 700;
+            color: #1da5fd;
+            text-decoration: none;
+            margin-bottom: 6px;
+        }
+        
+        .support-card-value:hover {
+            text-decoration: underline;
+        }
+        
+        .support-card p {
+            font-size: 0.75rem;
+            color: #64748b;
+            margin: 0;
+        }
+        
+        .support-hours {
+            background: #f0fdf4;
+            padding: 16px;
+            border-radius: 16px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .support-hours i {
+            color: #83d03c;
+            margin-right: 8px;
+        }
+        
+        .quick-actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        
+        .quick-btn {
+            flex: 1;
+            text-align: center;
+            padding: 10px;
+            background: #f1f5f9;
+            border-radius: 40px;
+            text-decoration: none;
+            color: #1e293b;
+            font-size: 0.85rem;
+            transition: all 0.2s;
+        }
+        
+        .quick-btn:hover {
+            background: #83d03c;
+            color: #000;
+        }
+        
+        /* Карточка с формой */
+        .form-card {
+            background: white;
+            border-radius: 28px;
+            padding: 32px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.05);
+        }
+        
+        .form-card h2 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #1da5fd;
+        }
+        
+        .form-card .form-subtitle {
+            color: #64748b;
+            margin-bottom: 24px;
+            font-size: 0.9rem;
+        }
+        
+        .support-form .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .support-form label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            font-size: 0.85rem;
+            color: #1e293b;
+        }
+        
+        .support-form label i {
+            color: #83d03c;
+            width: 20px;
+        }
+        
+        .support-form input,
+        .support-form select,
+        .support-form textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border-radius: 12px;
+            border: 1px solid #cfdfed;
+            font-family: inherit;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+        }
+        
+        .support-form input:focus,
+        .support-form select:focus,
+        .support-form textarea:focus {
+            outline: none;
+            border-color: #1da5fd;
+            box-shadow: 0 0 0 3px rgba(29, 165, 253, 0.1);
+        }
+        
+        .support-form textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+        
+        .btn-support {
+            width: 100%;
+            background: #83d03c;
+            color: #000;
+            padding: 14px;
+            border: none;
+            border-radius: 40px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-top: 8px;
+        }
+        
+        .btn-support:hover {
+            background: #6cb82a;
+            transform: translateY(-2px);
+        }
+        
+        /* Часто задаваемые вопросы */
+        .faq-section {
+            margin-top: 60px;
+        }
+        
+        .faq-section h2 {
+            text-align: center;
+            font-size: 1.8rem;
+            margin-bottom: 32px;
+        }
+        
+        .faq-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        .faq-item {
+            background: white;
+            padding: 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .faq-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+        }
+        
+        .faq-question {
+            font-weight: 600;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .faq-question i {
+            color: #83d03c;
+            transition: transform 0.2s;
+        }
+        
+        .faq-item.active .faq-question i {
+            transform: rotate(180deg);
+        }
+        
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            color: #64748b;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+        
+        .faq-item.active .faq-answer {
+            max-height: 200px;
+            margin-top: 12px;
+        }
+        
+        .alert-message {
+            padding: 12px 16px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            display: none;
+        }
+        
+        .alert-success {
+            background: #dcfce7;
+            color: #16a34a;
+            display: block;
+        }
+        
+        .alert-error {
+            background: #fee2e2;
+            color: #dc2626;
+            display: block;
+        }
+        
+        @media (max-width: 560px) {
+            .support-cards-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header class="header">
+    <div class="container header-inner">
+        <div class="logo-area">
+            <a href="index.html">
+                <img src="images/logo.png" alt="Логотип" class="logo-img">
+            </a>
+        </div>
+        <nav class="nav-links">
+            <div class="dropdown">
+                <a href="#" class="nav-link dropdown-toggle">домашним пользователям</a>
+                <div class="dropdown-menu">
+                    <a href="home-user/rates.html">Тарифы и услуги</a>
+                    <a href="home-user/televidenie.html">Телевидение</a>
+                    <a href="home-user/advantages.html">Преимущества</a>
+                    <a href="home-user/internet-private-sector.html">Частный сектор</a>
+                    <a href="home-user/videonablyudenie-i-domofony.html">Домофоны и видеонаблюдение</a>
+                </div>
+            </div>
+            <div class="dropdown">
+                <a href="#" class="nav-link dropdown-toggle">корпоративным пользователям</a>
+                <div class="dropdown-menu">
+                    <a href="internet.html">Интернет</a>
+                    <a href="telephony.html">Телефония</a>
+                    <a href="video.html">Видеонаблюдение</a>
+                    <a href="wifi.html">Wi-Fi Hotspot</a>
+                </div>
+            </div>
+            <a href="contacts.html" class="nav-link">контактная информация</a>
+        </nav>
+        <div class="header-actions" id="headerActions">
+            <a href="login.html" class="action-link">войти</a>
+            <a href="support.html" class="action-link support">техподдержка</a>
+        </div>
+    </div>
+</header>
+
+<main>
+    <div class="support-page">
+        <div class="container">
+            <div class="support-header">
+                <h1>Техническая поддержка</h1>
+                <p>Мы здесь, чтобы помочь вам 24/7. Выберите удобный способ связи или отправьте заявку</p>
+            </div>
+            
+            <div class="support-grid">
+                <div class="contacts-card">
+                    <h2><i class="fas fa-headset"></i> Свяжитесь с нами</h2>
+                    <div class="support-cards-grid">
+                        <div class="support-card">
+                            <div class="support-card-icon"><i class="fas fa-phone-alt"></i></div>
+                            <h3>Телефон</h3>
+                            <a href="tel:+78512238238" class="support-card-value">+7 (8512) 238-238</a>
+                            <p>Круглосуточно</p>
+                        </div>
+                        <div class="support-card">
+                            <div class="support-card-icon"><i class="fab fa-whatsapp"></i></div>
+                            <h3>WhatsApp / Telegram</h3>
+                            <a href="https://wa.me/78512238238" class="support-card-value">+7 (8512) 238-238</a>
+                            <p>Быстрый ответ</p>
+                        </div>
+                        <div class="support-card">
+                            <div class="support-card-icon"><i class="fas fa-envelope"></i></div>
+                            <h3>Email</h3>
+                            <a href="mailto:support@astsystems.ru" class="support-card-value">support@astsystems.ru</a>
+                            <p>Ответ до 2 часов</p>
+                        </div>
+                        <div class="support-card">
+                            <div class="support-card-icon"><i class="fas fa-clock"></i></div>
+                            <h3>Режим работы</h3>
+                            <span class="support-card-value">24/7</span>
+                            <p>Без выходных</p>
+                        </div>
+                    </div>
+                    <div class="support-hours">
+                        <i class="fas fa-shield-alt"></i>
+                        <strong>Среднее время ответа:</strong> до 15 минут в чате, до 2 часов по email
+                    </div>
+                    <div class="quick-actions">
+                        <a href="tel:+78512238238" class="quick-btn"><i class="fas fa-phone"></i> Позвонить</a>
+                        <a href="https://wa.me/78512238238" class="quick-btn" target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+                        <a href="mailto:support@astsystems.ru" class="quick-btn"><i class="fas fa-envelope"></i> Написать</a>
+                    </div>
+                </div>
+                
+                <div class="form-card">
+                    <h2>Онлайн-заявка</h2>
+                    <div class="form-subtitle">Опишите вашу проблему, и мы свяжемся с вами в ближайшее время</div>
+                    <div id="supportAlert" class="alert-message"></div>
+                    <form id="supportForm" class="support-form">
+                        <div class="form-group">
+                            <label><i class="fas fa-user"></i> Ваше имя</label>
+                            <input type="text" id="supportName" placeholder="Иванов Иван" required>
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fas fa-envelope"></i> Email</label>
+                            <input type="email" id="supportEmail" placeholder="ivan@example.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fas fa-phone"></i> Телефон</label>
+                            <input type="tel" id="supportPhone" placeholder="+7 (999) 123-45-67" required>
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fas fa-tag"></i> Тема обращения</label>
+                            <select id="supportTopic" required>
+                                <option value="">Выберите тему</option>
+                                <option value="connection">Проблемы с подключением</option>
+                                <option value="speed">Низкая скорость интернета</option>
+                                <option value="tv">Проблемы с ТВ</option>
+                                <option value="payment">Вопросы по оплате</option>
+                                <option value="equipment">Неисправность оборудования</option>
+                                <option value="other">Другое</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fas fa-comment"></i> Сообщение</label>
+                            <textarea id="supportMessage" placeholder="Опишите подробно вашу проблему..."></textarea>
+                        </div>
+                        <button type="submit" class="btn-support">
+                            <i class="fas fa-paper-plane"></i> Отправить обращение
+                        </button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="faq-section">
+                <h2><i class="fas fa-question-circle"></i> Часто задаваемые вопросы</h2>
+                <div class="faq-grid">
+                    <div class="faq-item"><div class="faq-question">Как проверить состояние подключения?<i class="fas fa-chevron-down"></i></div><div class="faq-answer">Перезагрузите роутер на 30 секунд. Если проблема не решена, проверьте индикаторы на роутере (POWER, WAN, LAN, Wi-Fi). При отсутствии интернета обратитесь в поддержку.</div></div>
+                    <div class="faq-item"><div class="faq-question">Что делать при низкой скорости?<i class="fas fa-chevron-down"></i></div><div class="faq-answer">Проверьте скорость через проводное подключение. Отключите другие устройства от сети. Перезагрузите роутер. Если скорость ниже заявленной, создайте заявку с указанием результатов теста.</div></div>
+                    <div class="faq-item"><div class="faq-question">Как оплатить услуги?<i class="fas fa-chevron-down"></i></div><div class="faq-answer">Оплатить можно через личный кабинет банковской картой, в терминалах оплаты, через мобильное приложение банка по реквизитам или в офисе компании.</div></div>
+                    <div class="faq-item"><div class="faq-question">Как восстановить пароль от личного кабинета?<i class="fas fa-chevron-down"></i></div><div class="faq-answer">На странице входа нажмите «Забыли пароль?». Введите email, указанный при регистрации. Инструкция по восстановлению будет отправлена на почту.</div></div>
+                    <div class="faq-item"><div class="faq-question">Как подключиться к интернету?<i class="fas fa-chevron-down"></i></div><div class="faq-answer">Оставьте заявку на главной странице или позвоните по телефону 238-238 доб.2. Наш специалист свяжется с вами для оформления договора и подключения.</div></div>
+                    <div class="faq-item"><div class="faq-question">Как отключить услугу?<i class="fas fa-chevron-down"></i></div><div class="faq-answer">Для отключения услуги необходимо подать заявление в офисе компании или отправить скан-копию на email support@astsystems.ru за 14 дней до планируемой даты отключения.</div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer class="footer">
+    <div class="container footer-inner">
+        <div class="footer-left">
+            <a href="index.html">
+                <img src="images/logo.png" alt="Логотип" class="footer-logo">
+            </a>
+            <div class="footer-links-row">
+                <div class="footer-links-column">
+                    <h4>Домашним</h4>
+                    <a href="home-user/rates.html">Тарифы и услуги</a>
+                    <a href="home-user/televidenie.html">Телевидение</a>
+                    <a href="home-user/advantages.html">Преимущества</a>
+                    <a href="home-user/internet-private-sector.html">Частный сектор</a>
+                    <a href="home-user/videonablyudenie-i-domofony.html">Домофоны и видео</a>
+                </div>
+                <div class="footer-links-column">
+                    <h4>Корпоративным</h4>
+                    <a href="internet.html">Интернет</a>
+                    <a href="telephony.html">Телефония</a>
+                    <a href="video.html">Видеонаблюдение</a>
+                    <a href="wifi.html">Wi-Fi Hotspot</a>
+                    <a href="colocation.html">Colocation</a>
+                    <a href="rent.html">Аренда каналов</a>
+                </div>
+                <div class="footer-links-column">
+                    <h4>Информация</h4>
+                    <a href="additional-services.html">Бонусы и акции</a>
+                    <a href="contacts.html">Контакты</a>
+                    <a href="support.html">Техподдержка</a>
+                    <a href="login.html">Личный кабинет</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-right">
+            <div class="contacts-title">Контакты</div>
+            <div class="contacts-list">
+                <p><i class="fas fa-map-marker-alt"></i> г. Астрахань, ул. Победы 53, офис 805, 8 этаж</p>
+                <p><i class="fas fa-map-marker-alt"></i> Юридический адрес: 414040, г. Астрахань, ул. Победы, строение 53, офис 165-168А</p>
+                <p><i class="fas fa-headset"></i> Телефон поддержки: +7(8512)238-238, доб. 1</p>
+                <p><i class="fas fa-envelope"></i> support@astsystems.ru</p>
+                <p><i class="fas fa-phone"></i> Телефон абонентского отдела: +7(8512)238-238, доб. 2</p>
+                <p><i class="fas fa-envelope-open-text"></i> post@astsystems.ru</p>
+                <p><i class="fas fa-mobile-alt"></i> +7(8512)238-050</p>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <div class="container"><span>© 2026 Аст-системс. Все права защищены.</span></div>
+    </div>
+</footer>
+
+<script src="js/script.js"></script>
+<script>
+// Инициализация support_requests в localStorage
+if (!localStorage.getItem('support_requests')) {
+    localStorage.setItem('support_requests', JSON.stringify([]));
+}
+
+// Обновление шапки
+function updateHeaderAuth() {
+    const currentUser = JSON.parse(sessionStorage.getItem('currentUser') || 'null');
+    const headerActions = document.getElementById('headerActions');
+    if (currentUser) {
+        if (currentUser.role === 'admin') {
+            headerActions.innerHTML = `<a href="admin/index.html" class="action-link"><i class="fas fa-shield-alt"></i> Админ-панель</a><a href="#" class="action-link support" id="logoutBtn">выйти</a>`;
+        } else {
+            headerActions.innerHTML = `<a href="dashboard.html" class="action-link"><i class="fas fa-user"></i> ${currentUser.fullname}</a><a href="#" class="action-link support" id="logoutBtn">выйти</a>`;
+        }
+        const logoutBtn = document.getElementById('logoutBtn');
+        if (logoutBtn) {
+            logoutBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                sessionStorage.removeItem('currentUser');
+                window.location.href = 'index.html';
+            });
+        }
+    } else {
+        headerActions.innerHTML = `<a href="login.html" class="action-link">войти</a><a href="support.html" class="action-link support">техподдержка</a>`;
+    }
+}
+
+// FAQ аккордеон
+document.querySelectorAll('.faq-item').forEach(item => {
+    item.addEventListener('click', () => {
+        item.classList.toggle('active');
+    });
+});
+
+// Отправка обращения в поддержку
+document.getElementById('supportForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    const alertDiv = document.getElementById('supportAlert');
+    alertDiv.className = 'alert-message';
+    alertDiv.style.display = 'none';
+    
+    const name = document.getElementById('supportName').value.trim();
+    const email = document.getElementById('supportEmail').value.trim();
+    const phone = document.getElementById('supportPhone').value.trim();
+    const topic = document.getElementById('supportTopic').value;
+    const message = document.getElementById('supportMessage').value.trim();
+    
+    if (!name || !email || !phone || !topic) {
+        alertDiv.textContent = 'Пожалуйста, заполните все обязательные поля';
+        alertDiv.classList.add('alert-error');
+        alertDiv.style.display = 'block';
+        return;
+    }
+    
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailPattern.test(email)) {
+        alertDiv.textContent = 'Введите корректный email';
+        alertDiv.classList.add('alert-error');
+        alertDiv.style.display = 'block';
+        return;
+    }
+    
+    // Сохраняем обращение в localStorage
+    const supportRequests = JSON.parse(localStorage.getItem('support_requests') || '[]');
+    const newRequest = {
+        id: Date.now(),
+        name: name,
+        email: email,
+        phone: phone,
+        topic: topic,
+        message: message,
+        status: 'new',
+        admin_response: '',
+        created_at: new Date().toISOString()
+    };
+    supportRequests.push(newRequest);
+    localStorage.setItem('support_requests', JSON.stringify(supportRequests));
+    
+    alertDiv.textContent = 'Ваше обращение отправлено! Мы свяжемся с вами в ближайшее время.';
+    alertDiv.classList.add('alert-success');
+    alertDiv.style.display = 'block';
+    document.getElementById('supportForm').reset();
+});
+
+updateHeaderAuth();
+</script>
+</body>
+</html>
