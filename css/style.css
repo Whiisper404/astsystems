@@ -2120,3 +2120,215 @@ body {
     color: #d97706;
     transform: translateX(4px);
 }
+
+@media (max-width: 992px) {
+    .container {
+        padding: 0 20px;
+    }
+    
+    .two-cats-grid, .contacts-grid {
+        gap: 20px;
+    }
+}
+
+/* Мобильные устройства (до 768px) */
+@media (max-width: 768px) {
+    /* Базовые настройки шрифтов и отступов */
+    body {
+        font-size: 15px;
+    }
+
+    h1 {
+        font-size: 1.8rem !important;
+        margin-bottom: 16px !important;
+    }
+
+    h2 {
+        font-size: 1.6rem !important;
+    }
+
+    /* Шапка сайта и Навигация */
+    .header-inner {
+        flex-direction: column;
+        justify-content: center;
+        text-align: center;
+        gap: 12px;
+        padding: 10px 0;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+    }
+
+    .nav-link {
+        font-size: 0.9rem;
+        padding: 6px 10px;
+        background: #f8fafd;
+        border-radius: 8px;
+    }
+
+    /* Адаптация выпадающего меню для кликов с телефона */
+    .dropdown-menu {
+        position: static;
+        box-shadow: none;
+        border: none;
+        background: #f1f5f9;
+        margin-top: 8px;
+        width: 100%;
+        text-align: center;
+    }
+    
+    .dropdown-menu a {
+        padding: 12px;
+        border-bottom: 1px solid #e2e8f0;
+    }
+
+    /* Карусель и Главный Баннер */
+    .banner-img {
+        aspect-ratio: 4 / 3; /* Делаем баннер выше на мобильных */
+        object-fit: cover;
+    }
+
+    .banner-btn-wrap {
+        bottom: 15%;
+        width: 100%;
+        text-align: center;
+    }
+
+    .btn-connect {
+        padding: 10px 24px;
+        font-size: 0.9rem;
+    }
+
+    .carousel-btn {
+        width: 36px;
+        height: 36px;
+        font-size: 1.2rem;
+    }
+
+    /* Сетки карточек и услуги */
+    .services-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .two-cats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .category-card {
+        padding: 24px 20px;
+    }
+
+    /* Форма заявки на главной */
+    .apply-steps {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .contact-block {
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .phone-call, .form-request {
+        min-width: 100%;
+        width: 100%;
+        padding: 24px 20px;
+    }
+
+    /* Авторизация и Регистрация */
+    .auth-card {
+        padding: 32px 20px;
+        margin: 20px 10px;
+    }
+
+    /* Личный кабинет и Админка */
+    .dashboard-header {
+        flex-direction: column;
+        gap: 16px;
+        text-align: center;
+    }
+
+    .dashboard-stats {
+        grid-template-columns: 1fr;
+    }
+
+    /* Таблицы (Делаем их скроллируемыми по горизонтали) */
+    .user-applications, .applications-table {
+        display: block;
+        width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        border-radius: 16px;
+    }
+
+    /* Баннеры на внутренних страницах */
+    .internet-banner, .telephony-banner, .video-banner, 
+    .wifi-banner, .colocation-banner, .rent-banner {
+        padding: 24px 16px;
+        flex-direction: column;
+        text-align: center;
+        justify-content: center;
+    }
+
+    .banner-features {
+        justify-content: center;
+        gap: 12px;
+    }
+
+    .internet-banner-icon i, .colocation-banner-icon i, .rent-banner-icon i {
+        font-size: 3.5rem;
+    }
+
+    /* Страница контактов */
+    .contacts-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-item {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+}
+
+/* Компактные смартфоны (до 480px) */
+@media (max-width: 480px) {
+    .header-actions {
+        flex-direction: column;
+        width: 100%;
+        gap: 12px;
+    }
+
+    .action-link {
+        display: block;
+        text-align: center;
+        padding: 8px;
+        background: #f8fafd;
+        border-radius: 8px;
+        width: 100%;
+    }
+
+    /* Подвал */
+    .footer-inner {
+        text-align: center;
+    }
+
+    .footer-links-row {
+        justify-content: center;
+        flex-direction: column;
+        gap: 32px;
+    }
+
+    .footer-links-column h4::after {
+        left: 50%;
+        transform: translateX(-50%);
+    }
+
+    .contacts-list p {
+        justify-content: center;
+    }
+}
